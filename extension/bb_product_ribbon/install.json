@@ -1,0 +1,9 @@
+{
+	"name": "Product Ribbon",
+	"description": "Adds a \"Product Ribbon\" dropdown to the product General tab (per language). The selected value is stored in product_description.product_ribbon and shown as a ribbon label on the storefront.",
+	"version": "1.1.0",
+	"author": "Blueberry",
+	"link": "",
+	"type": "module",
+	"code": "bb_product_ribbon"
+}

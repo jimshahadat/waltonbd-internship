@@ -1,0 +1,113 @@
+<div id="tab-product-acl" class="tab-pane">
+  <div class="alert alert-info mb-3">{{ text_acl_intro }}</div>
+
+  <fieldset class="mb-4">
+    <legend class="fw-bold border-bottom pb-2 mb-3">
+      <i class="fa-solid fa-box me-1"></i> {{ text_product_permissions }}
+    </legend>
+
+    <div class="row mb-3">
+      <label class="col-sm-3 col-form-label">{{ entry_mode }}</label>
+      <div class="col-sm-9">
+        <select name="acl_product[mode]" id="input-product-mode" class="form-select">
+          <option value="none"       {% if product_mode == 'none'       %}selected{% endif %}>{{ text_mode_none }}</option>
+          <option value="all"        {% if product_mode == 'all'        %}selected{% endif %}>{{ text_mode_all }}</option>
+          <option value="specific"   {% if product_mode == 'specific'   %}selected{% endif %}>{{ text_mode_specific }}</option>
+          <option value="all_except" {% if product_mode == 'all_except' %}selected{% endif %}>{{ text_mode_all_except }}</option>
+        </select>
+        <div class="form-text">{{ help_mode }}</div>
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <label class="col-sm-3 col-form-label">{{ help_crud }}</label>
+      <div class="col-sm-9">
+        <div class="d-flex gap-4 flex-wrap pt-2">
+          <div class="form-check">
+            <input type="checkbox" name="acl_product[can_create]" value="1" id="input-product-create" class="form-check-input"{% if product_can_create %} checked{% endif %}/>
+            <label class="form-check-label" for="input-product-create">{{ entry_can_create }}</label>
+          </div>
+          <div class="form-check">
+            <input type="checkbox" name="acl_product[can_read]" value="1" id="input-product-read" class="form-check-input"{% if product_can_read %} checked{% endif %}/>
+            <label class="form-check-label" for="input-product-read">{{ entry_can_read }}</label>
+          </div>
+          <div class="form-check">
+            <input type="checkbox" name="acl_product[can_update]" value="1" id="input-product-update" class="form-check-input"{% if product_can_update %} checked{% endif %}/>
+            <label class="form-check-label" for="input-product-update">{{ entry_can_update }}</label>
+          </div>
+          <div class="form-check">
+            <input type="checkbox" name="acl_product[can_delete]" value="1" id="input-product-delete" class="form-check-input"{% if product_can_delete %} checked{% endif %}/>
+            <label class="form-check-label" for="input-product-delete">{{ entry_can_delete }}</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="product-exceptions-row" {% if product_mode == 'none' or product_mode == 'all' %}style="display:none"{% endif %}>
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">{{ entry_categories_access }}</label>
+        <div class="col-sm-9">
+          <input type="text"
+                 id="input-acl-product-category"
+                 data-oc-target="autocomplete-acl-product-category"
+                 class="form-control"
+                 placeholder="{{ placeholder_search_category }}"
+                 autocomplete="off"/>
+          <ul id="autocomplete-acl-product-category" class="dropdown-menu"></ul>
+          <div class="input-group">
+            <div class="form-control p-0" style="height: 150px; overflow: auto;">
+              <table id="acl-product-category-list" class="table table-sm table-hover table-borderless m-0">
+                <tbody>
+                  {% for id, name in product_category_names %}
+                    <tr id="acl-product-category-row-{{ id }}">
+                      <td>{{ name }}<input type="hidden" name="acl_product[category_access][]" value="{{ id }}"/></td>
+                      <td class="text-end"><button type="button" class="btn btn-danger btn-sm acl-remove"><i class="fa-solid fa-minus-circle"></i></button></td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="form-text">{{ help_categories_access }}</div>
+        </div>
+      </div>
+    </div>
+
+  </fieldset>
+</div>
+
+<script>
+$(function() {
+    $('#input-product-mode').on('change', function() {
+        var mode = $(this).val();
+        $('#product-exceptions-row').toggle(mode !== 'none' && mode !== 'all');
+    });
+
+    $('#acl-product-category-list').on('click', '.acl-remove', function() {
+        $(this).closest('tr').remove();
+    });
+
+    $('#input-acl-product-category').autocomplete({
+        'source': function(request, response) {
+            $.ajax({
+                url: 'index.php?route=extension/user_product_acl/acl/user_acl.autocompleteProductCategories&user_token={{ user_token }}&filter_name=' + encodeURIComponent(request),
+                dataType: 'json',
+                success: function(json) {
+                    response($.map(json, function(item) {
+                        return { label: item['label'], value: item['id'] };
+                    }));
+                }
+            });
+        },
+        'select': function(item) {
+            $('#input-acl-product-category').val('');
+            if ($('#acl-product-category-row-' + item['value']).length) return;
+            var html = '<tr id="acl-product-category-row-' + item['value'] + '">'
+                + '<td>' + item['label'] + '<input type="hidden" name="acl_product[category_access][]" value="' + item['value'] + '"/></td>'
+                + '<td class="text-end"><button type="button" class="btn btn-danger btn-sm acl-remove"><i class="fa-solid fa-minus-circle"></i></button></td>'
+                + '</tr>';
+            $('#acl-product-category-list tbody').append(html);
+        }
+    });
+});
+</script>

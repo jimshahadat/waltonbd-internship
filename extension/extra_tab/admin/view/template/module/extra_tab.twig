@@ -1,0 +1,277 @@
+{{ header }}
+{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <button type="submit" form="form-module" data-bs-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i></button>
+        <a href="{{ back }}" data-bs-toggle="tooltip" title="{{ button_back }}" class="btn btn-light"><i class="fa-solid fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div class="card mb-3">
+      <div class="card-header"><i class="fa-solid fa-pencil"></i> {{ tab_setting }}</div>
+      <div class="card-body">
+        <form id="form-module" action="{{ save }}" method="post" data-oc-toggle="ajax">
+          <div class="row mb-3">
+            <label for="input-status" class="col-sm-2 col-form-label">{{ entry_status }}</label>
+            <div class="col-sm-10">
+              <div class="form-check form-switch form-switch-lg">
+                <input type="hidden" name="module_extra_tab_status" value="0"/>
+                <input type="checkbox" name="module_extra_tab_status" value="1" id="input-status" class="form-check-input"{% if module_extra_tab_status %} checked{% endif %}/>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="card mb-3">
+          <div class="card-header"><i class="fa-solid fa-folder-plus"></i> <span id="tab-form-title">{{ text_add }}</span></div>
+          <div class="card-body">
+            <form id="form-extra-tab" action="{{ tab_save }}" method="post" data-oc-toggle="ajax" data-oc-load="{{ tab_list }}" data-oc-target="#tab-list">
+              <input type="hidden" name="extra_tab_id" value="0"/>
+              <div class="row mb-3 required">
+                <label for="input-name" class="col-sm-3 col-form-label">{{ entry_name }}</label>
+                <div class="col-sm-9">
+                  <input type="text" name="name" value="" maxlength="50" placeholder="{{ entry_name }}" id="input-name" class="form-control"/>
+                  <div class="form-text">{{ help_name }}</div>
+                  <div id="error-name" class="invalid-feedback"></div>
+                </div>
+              </div>
+              <div class="row mb-3">
+                <label for="input-note" class="col-sm-3 col-form-label">{{ entry_note }}</label>
+                <div class="col-sm-9">
+                  <input type="text" name="note" value="" maxlength="50" placeholder="{{ entry_note }}" id="input-note" class="form-control"/>
+                  <div class="form-text">{{ help_note }}</div>
+                  <div id="error-note" class="invalid-feedback"></div>
+                </div>
+              </div>
+              <div class="row mb-3">
+                <label for="input-input-type" class="col-sm-3 col-form-label">{{ entry_input_type }}</label>
+                <div class="col-sm-9">
+                  <select name="input_type" id="input-input-type" class="form-select">
+                    <option value="template">{{ text_template }}</option>
+                    <option value="user">{{ text_user }}</option>
+                  </select>
+                  <div class="form-text">{{ help_input_type }}</div>
+                  <div id="error-input-type" class="invalid-feedback"></div>
+                </div>
+              </div>
+              <div id="row-content-type" class="row mb-3" style="display: none;">
+                <label for="input-content-type" class="col-sm-3 col-form-label">{{ entry_content_type }}</label>
+                <div class="col-sm-9">
+                  <select name="content_type" id="input-content-type" class="form-select">
+                    <option value=""></option>
+                    <option value="youtube">{{ text_youtube }}</option>
+                    <option value="manual">{{ text_manual }}</option>
+                    <option value="warranty">{{ text_warranty }}</option>
+                    <option value="others">{{ text_others }}</option>
+                  </select>
+                  <div class="form-text">{{ help_content_type }}</div>
+                  <div id="error-content-type" class="invalid-feedback"></div>
+                </div>
+              </div>
+              <div id="row-details" class="row mb-3 required">
+                <label for="input-details" class="col-sm-3 col-form-label">{{ entry_details }}</label>
+                <div class="col-sm-9">
+                  <textarea name="details" rows="10" placeholder="{{ entry_details }}" id="input-details" data-oc-toggle="ckeditor" data-lang="{{ ckeditor }}" class="form-control"></textarea>
+                  <div class="form-text">{{ help_details }}</div>
+                  <div id="error-details" class="invalid-feedback"></div>
+                </div>
+              </div>
+              <div class="row mb-3">
+                <label for="input-sort-order" class="col-sm-3 col-form-label">{{ entry_sort_order }}</label>
+                <div class="col-sm-9">
+                  <input type="number" name="sort_order" value="0" placeholder="{{ entry_sort_order }}" id="input-sort-order" class="form-control"/>
+                </div>
+              </div>
+              <div class="row mb-3">
+                <label class="col-sm-3 col-form-label">{{ entry_status }}</label>
+                <div class="col-sm-9">
+                  <div class="form-check form-switch form-switch-lg">
+                    <input type="hidden" name="status" value="0"/>
+                    <input type="checkbox" name="status" value="1" id="input-tab-status" class="form-check-input" checked/>
+                  </div>
+                </div>
+              </div>
+              <div class="text-end">
+                <button type="button" id="button-tab-cancel" class="btn btn-light"><i class="fa-solid fa-rotate-left"></i> {{ button_cancel }}</button>
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> {{ button_save }}</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card">
+          <div class="card-header"><i class="fa-solid fa-list"></i> {{ text_tab }}</div>
+          <div class="card-body">
+            <div id="tab-list">{{ list }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript"><!--
+var extraTabListUrl = '{{ tab_list }}'.replaceAll('&amp;', '&');
+var extraTabGetUrl = '{{ tab_get }}'.replaceAll('&amp;', '&');
+var extraTabDeleteUrl = '{{ tab_delete }}'.replaceAll('&amp;', '&');
+
+$('#input-details').ckeditor({
+    language: '{{ ckeditor }}'
+});
+
+function extraTabEditor() {
+    return CKEDITOR.instances['input-details'];
+}
+
+// Starter HTML/CSS shown in Details when a Content Type is picked. These are
+// only a layout: the placeholders are filled in per product on the storefront.
+var extraTabTemplates = {
+    'youtube': '<div class="extra-tab-video-item" style="border:1px solid #eee; border-radius:16px; padding:16px; margin-bottom:16px;">\n  <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap;">\n    <div style="display:flex; align-items:center; gap:12px;">\n      <span style="display:flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:9999px; background:rgba(108,127,216,0.12); color:#6c7fd8; flex-shrink:0;">\n        <i class="fa-solid fa-play" style="font-size:16px;"></i>\n      </span>\n      <span style="font-size:15px; font-weight:500; color:#3d4750;">{{video_title}}</span>\n    </div>\n    <a href="{{video_url}}" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:9999px; background:#6c7fd8; color:#fff; font-size:13px; font-weight:600; text-decoration:none; white-space:nowrap;">\n      <i class="fa-brands fa-youtube"></i> Watch on YouTube\n    </a>\n  </div>\n  <div style="position:relative; width:100%; padding-top:56.25%; border-radius:12px; overflow:hidden; background:#000;">\n    <iframe src="{{video_embed}}" title="{{video_title}}" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"></iframe>\n  </div>\n</div>',
+    'manual': '<div class="extra-tab-manual-item" style="display:flex; align-items:center; justify-content:space-between; gap:16px; border:1px solid #eee; border-radius:16px; padding:16px; margin-bottom:12px;">\n  <div style="display:flex; align-items:center; gap:12px; min-width:0;">\n    <span style="font-size:15px; font-weight:500; color:#3d4750; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{manual_title}}</span>\n  </div>\n  <a href="{{manual_url}}" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:8px; padding:10px 20px; border-radius:9999px; background:#6c7fd8; color:#fff; font-size:14px; font-weight:600; text-decoration:none; white-space:nowrap; flex-shrink:0;">Download</a>\n</div>',
+    'warranty': '<div class="extra-tab-warranty" style="border:1px solid #eee; border-radius:16px; padding:20px;">\n  <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">\n    <span style="display:flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:9999px; background:rgba(108,127,216,0.12); color:#6c7fd8; flex-shrink:0;">\n      <i class="fa-solid fa-shield-halved" style="font-size:18px;"></i>\n    </span>\n    <div>\n      <div style="font-size:13px; color:#686e7d;">{{warranty_year_label}}</div>\n      <div style="font-size:17px; font-weight:600; color:#3d4750;">{{warranty_year}}</div>\n    </div>\n  </div>\n  <div class="extra-tab-warranty-details" style="font-size:15px; line-height:26px; color:#3d4750; border-top:1px solid #eee; padding-top:16px;">\n    {{warranty_details}}\n  </div>\n</div>'
+};
+
+// Details are required for a Template only. Content Type only applies to
+// "User can modify", and choosing one refills Details with its starter layout.
+function extraTabToggleRequired() {
+    var isTemplate = $('#input-input-type').val() == 'template';
+
+    $('#row-details').toggleClass('required', isTemplate);
+    $('#row-content-type').toggle(!isTemplate);
+}
+
+$('#input-input-type').on('change', extraTabToggleRequired);
+
+$('#input-content-type').on('change', function() {
+    var template = extraTabTemplates[$(this).val()];
+
+    if (template) {
+        extraTabEditor().setData(template);
+    }
+});
+
+function extraTabResetForm() {
+    var form = $('#form-extra-tab');
+
+    form.find('input[name=\'extra_tab_id\']').val(0);
+    form.find('input[name=\'name\']').val('');
+    form.find('input[name=\'note\']').val('');
+    form.find('select[name=\'input_type\']').val('template');
+    form.find('select[name=\'content_type\']').val('');
+    form.find('input[name=\'sort_order\']').val(0);
+    form.find('.is-invalid').removeClass('is-invalid');
+    form.find('.invalid-feedback').removeClass('d-block').html('');
+
+    extraTabEditor().setData('');
+
+    $('#input-tab-status').prop('checked', true);
+    $('#tab-form-title').html('{{ text_add }}');
+
+    extraTabToggleRequired();
+}
+
+function extraTabAlert(type, message) {
+    $('#alert').prepend('<div class="alert alert-' + type + ' alert-dismissible"><i class="fa-solid fa-circle-' + (type == 'success' ? 'check' : 'exclamation') + '"></i> ' + message + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+}
+
+$('#button-tab-cancel').on('click', function() {
+    extraTabResetForm();
+});
+
+// The list itself is refreshed by data-oc-load, this only clears the form.
+$(document).ajaxSuccess(function(event, xhr, settings) {
+    if (settings.url && settings.url.indexOf('extra_tab.saveTab') !== -1 && xhr.responseJSON && xhr.responseJSON['success']) {
+        extraTabResetForm();
+    }
+});
+
+$('#tab-list').on('click', '.extra-tab-edit', function(e) {
+    e.preventDefault();
+
+    $.ajax({
+        url: extraTabGetUrl + '&extra_tab_id=' + $(this).attr('data-id'),
+        dataType: 'json',
+        success: function(json) {
+            $('.alert-dismissible').remove();
+
+            if (json['error']) {
+                extraTabAlert('danger', json['error']);
+
+                return;
+            }
+
+            var form = $('#form-extra-tab');
+
+            form.find('input[name=\'extra_tab_id\']').val(json['tab']['extra_tab_id']);
+            form.find('input[name=\'name\']').val(json['tab']['name']);
+            form.find('input[name=\'note\']').val(json['tab']['note']);
+            form.find('select[name=\'input_type\']').val(json['tab']['input_type']);
+            form.find('select[name=\'content_type\']').val(json['tab']['content_type']);
+            form.find('input[name=\'sort_order\']').val(json['tab']['sort_order']);
+            form.find('.is-invalid').removeClass('is-invalid');
+            form.find('.invalid-feedback').removeClass('d-block').html('');
+
+            extraTabEditor().setData(json['tab']['details']);
+
+            $('#input-tab-status').prop('checked', json['tab']['status'] == 1);
+            $('#tab-form-title').html('{{ text_edit }}');
+
+            extraTabToggleRequired();
+        },
+        error: function(xhr) {
+            console.log(xhr.responseText);
+        }
+    });
+});
+
+$('#tab-list').on('click', '.extra-tab-delete', function(e) {
+    e.preventDefault();
+
+    if (!confirm('{{ text_confirm }}')) {
+        return;
+    }
+
+    $.ajax({
+        url: extraTabDeleteUrl,
+        type: 'post',
+        data: {'extra_tab_id': $(this).attr('data-id')},
+        dataType: 'json',
+        success: function(json) {
+            $('.alert-dismissible').remove();
+
+            if (json['error']) {
+                extraTabAlert('danger', json['error']);
+            }
+
+            if (json['success']) {
+                extraTabAlert('success', json['success']);
+
+                extraTabResetForm();
+
+                $('#tab-list').load(extraTabListUrl);
+            }
+        },
+        error: function(xhr) {
+            console.log(xhr.responseText);
+        }
+    });
+});
+
+$('#tab-list').on('click', '.pagination a', function(e) {
+    e.preventDefault();
+
+    $('#tab-list').load($(this).attr('href'));
+});
+//--></script>
+{{ footer }}

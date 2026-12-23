@@ -1,0 +1,206 @@
+{{ header }}
+{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <button type="submit" form="form-module" data-bs-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i></button>
+        <a href="{{ back }}" data-bs-toggle="tooltip" title="{{ button_back }}" class="btn btn-light"><i class="fa-solid fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div class="card mb-3">
+      <div class="card-header"><i class="fa-solid fa-pencil"></i> {{ tab_setting }}</div>
+      <div class="card-body">
+        <form id="form-module" action="{{ save }}" method="post" data-oc-toggle="ajax">
+          <div class="row mb-3">
+            <label for="input-status" class="col-sm-2 col-form-label">{{ entry_status }}</label>
+            <div class="col-sm-10">
+              <div class="form-check form-switch form-switch-lg">
+                <input type="hidden" name="module_b2b_contact_status" value="0"/>
+                <input type="checkbox" name="module_b2b_contact_status" value="1" id="input-status" class="form-check-input"{% if module_b2b_contact_status %} checked{% endif %}/>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-5">
+        <div class="card mb-3">
+          <div class="card-header"><i class="fa-solid fa-address-book"></i> <span id="contact-form-title">{{ text_add }}</span></div>
+          <div class="card-body">
+            <form id="form-contact" action="{{ contact_save }}" method="post" data-oc-toggle="ajax" data-oc-load="{{ contact_list }}" data-oc-target="#contact-list">
+              <input type="hidden" name="b2b_contact_id" value="0"/>
+              <div class="row mb-3 required">
+                <label for="input-label" class="col-sm-3 col-form-label">{{ entry_label }}</label>
+                <div class="col-sm-9">
+                  <input type="text" name="label" value="" placeholder="{{ entry_label }}" id="input-label" class="form-control"/>
+                  <div class="form-text">{{ help_label }}</div>
+                  <div id="error-label" class="invalid-feedback"></div>
+                </div>
+              </div>
+              <div class="row mb-3">
+                <label for="input-note" class="col-sm-3 col-form-label">{{ entry_note }}</label>
+                <div class="col-sm-9">
+                  <input type="text" name="note" value="" placeholder="{{ entry_note }}" id="input-note" class="form-control"/>
+                  <div class="form-text">{{ help_note }}</div>
+                </div>
+              </div>
+              <div class="row mb-3 required">
+                <label for="input-contact-details" class="col-sm-3 col-form-label">{{ entry_contact_details }}</label>
+                <div class="col-sm-9">
+                  <textarea name="contact_details" rows="10" placeholder="{{ entry_contact_details }}" id="input-contact-details" class="form-control"></textarea>
+                  <div class="form-text">{{ help_contact_details }}</div>
+                  <div id="error-contact-details" class="invalid-feedback"></div>
+                </div>
+              </div>
+              <div class="row mb-3">
+                <label for="input-sort-order" class="col-sm-3 col-form-label">{{ entry_sort_order }}</label>
+                <div class="col-sm-9">
+                  <input type="number" name="sort_order" value="0" placeholder="{{ entry_sort_order }}" id="input-sort-order" class="form-control"/>
+                </div>
+              </div>
+              <div class="row mb-3">
+                <label class="col-sm-3 col-form-label">{{ entry_status }}</label>
+                <div class="col-sm-9">
+                  <div class="form-check form-switch form-switch-lg">
+                    <input type="hidden" name="status" value="0"/>
+                    <input type="checkbox" name="status" value="1" id="input-contact-status" class="form-check-input" checked/>
+                  </div>
+                </div>
+              </div>
+              <div class="text-end">
+                <button type="button" id="button-contact-cancel" class="btn btn-light"><i class="fa-solid fa-rotate-left"></i> {{ button_cancel }}</button>
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> {{ button_save }}</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="card">
+          <div class="card-header"><i class="fa-solid fa-list"></i> {{ text_contact }}</div>
+          <div class="card-body">
+            <div id="contact-list">{{ list }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript"><!--
+var b2bListUrl = '{{ contact_list }}'.replaceAll('&amp;', '&');
+var b2bGetUrl = '{{ contact_get }}'.replaceAll('&amp;', '&');
+var b2bDeleteUrl = '{{ contact_delete }}'.replaceAll('&amp;', '&');
+
+function b2bResetForm() {
+    var form = $('#form-contact');
+
+    form.find('input[name=\'b2b_contact_id\']').val(0);
+    form.find('input[name=\'label\']').val('');
+    form.find('input[name=\'note\']').val('');
+    form.find('textarea[name=\'contact_details\']').val('');
+    form.find('input[name=\'sort_order\']').val(0);
+    form.find('.is-invalid').removeClass('is-invalid');
+    form.find('.invalid-feedback').removeClass('d-block').html('');
+
+    $('#input-contact-status').prop('checked', true);
+    $('#contact-form-title').html('{{ text_add }}');
+}
+
+function b2bAlert(type, message) {
+    $('#alert').prepend('<div class="alert alert-' + type + ' alert-dismissible"><i class="fa-solid fa-circle-' + (type == 'success' ? 'check' : 'exclamation') + '"></i> ' + message + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+}
+
+$('#button-contact-cancel').on('click', function() {
+    b2bResetForm();
+});
+
+// The list itself is refreshed by data-oc-load, this only clears the form.
+$(document).ajaxSuccess(function(event, xhr, settings) {
+    if (settings.url && settings.url.indexOf('b2b_contact.saveContact') !== -1 && xhr.responseJSON && xhr.responseJSON['success']) {
+        b2bResetForm();
+    }
+});
+
+$('#contact-list').on('click', '.b2b-edit', function(e) {
+    e.preventDefault();
+
+    $.ajax({
+        url: b2bGetUrl + '&b2b_contact_id=' + $(this).attr('data-id'),
+        dataType: 'json',
+        success: function(json) {
+            $('.alert-dismissible').remove();
+
+            if (json['error']) {
+                b2bAlert('danger', json['error']);
+
+                return;
+            }
+
+            var form = $('#form-contact');
+
+            form.find('input[name=\'b2b_contact_id\']').val(json['contact']['b2b_contact_id']);
+            form.find('input[name=\'label\']').val(json['contact']['label']);
+            form.find('input[name=\'note\']').val(json['contact']['note']);
+            form.find('textarea[name=\'contact_details\']').val(json['contact']['contact_details']);
+            form.find('input[name=\'sort_order\']').val(json['contact']['sort_order']);
+            form.find('.is-invalid').removeClass('is-invalid');
+            form.find('.invalid-feedback').removeClass('d-block').html('');
+
+            $('#input-contact-status').prop('checked', json['contact']['status'] == 1);
+            $('#contact-form-title').html('{{ text_edit }}');
+        },
+        error: function(xhr) {
+            console.log(xhr.responseText);
+        }
+    });
+});
+
+$('#contact-list').on('click', '.b2b-delete', function(e) {
+    e.preventDefault();
+
+    if (!confirm('{{ text_confirm }}')) {
+        return;
+    }
+
+    $.ajax({
+        url: b2bDeleteUrl,
+        type: 'post',
+        data: {'b2b_contact_id': $(this).attr('data-id')},
+        dataType: 'json',
+        success: function(json) {
+            $('.alert-dismissible').remove();
+
+            if (json['error']) {
+                b2bAlert('danger', json['error']);
+            }
+
+            if (json['success']) {
+                b2bAlert('success', json['success']);
+
+                b2bResetForm();
+
+                $('#contact-list').load(b2bListUrl);
+            }
+        },
+        error: function(xhr) {
+            console.log(xhr.responseText);
+        }
+    });
+});
+
+$('#contact-list').on('click', '.pagination a', function(e) {
+    e.preventDefault();
+
+    $('#contact-list').load($(this).attr('href'));
+});
+//--></script>
+{{ footer }}

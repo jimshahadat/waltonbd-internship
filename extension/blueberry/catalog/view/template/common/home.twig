@@ -1,0 +1,36 @@
+{{ header }}
+
+<div id="common-home" class="max-w-[1320px] mx-auto px-0 lg:px-4">
+
+	{% set content_class = 'col-span-12' %}
+
+	{% if column_left and column_right %}
+		{% set content_class = 'col-span-12 lg:col-span-6' %}
+	{% elseif column_left or column_right %}
+		{% set content_class = 'col-span-12 lg:col-span-9' %}
+	{% endif %}
+
+	<div class="grid grid-cols-12 gap-6">
+
+		{% if column_left %}
+			<div class="col-span-12 lg:col-span-3">
+				{{ column_left }}
+			</div>
+		{% endif %}
+
+		<main id="content" class="{{ content_class }}">
+			{{ content_top }}
+			{{ content_bottom }}
+		</main>
+
+		{% if column_right %}
+			<div class="col-span-12 lg:col-span-3">
+				{{ column_right }}
+			</div>
+		{% endif %}
+
+	</div>
+
+</div>
+
+{{ footer }}

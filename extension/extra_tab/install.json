@@ -1,0 +1,7 @@
+{
+	"name": "Extra Tab",
+	"description": "Create extra tabs for the product page and assign them to categories (optionally including sub categories). A Template tab shows the same content on every product and can be overridden per product; a \"User can modify\" tab gets its own editor on every product and only shows on the storefront when it has content.",
+	"version": "1.0.0",
+	"author": "Walton Hi-Tech Industries PLC.",
+	"link": "https://waltonbd.com/"
+}

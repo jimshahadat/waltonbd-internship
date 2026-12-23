@@ -1,0 +1,75 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <button type="submit" form="form-module" data-bs-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i></button>
+        <a href="{{ back }}" data-bs-toggle="tooltip" title="{{ button_back }}" class="btn btn-light"><i class="fa-solid fa-reply"></i></a>
+      </div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <form id="form-module" action="{{ save }}" method="post" data-oc-toggle="ajax">
+      <div class="card mb-3">
+        <div class="card-header"><i class="fa-solid fa-pencil"></i> {{ text_edit }}</div>
+        <div class="card-body">
+          <p>{{ text_description }}</p>
+          <div class="row">
+            <label for="input-status" class="col-sm-2 col-form-label">{{ entry_status }}</label>
+            <div class="col-sm-10">
+              <div class="form-check form-switch form-switch-lg">
+                <input type="hidden" name="module_admin_tweaks_status" value="0"/>
+                <input type="checkbox" name="module_admin_tweaks_status" value="1" id="input-status" class="form-check-input"{% if module_admin_tweaks_status %} checked{% endif %}/>
+              </div>
+              <div class="form-text">{{ help_status }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% if groups %}
+        <div class="row">
+          <div class="col-md-3 col-lg-2 mb-3">
+            <div class="nav flex-column nav-pills" role="tablist">
+              {% for group in groups %}
+                <a href="#tab-group-{{ group.code }}" data-bs-toggle="pill" role="tab" class="nav-link{% if loop.first %} active{% endif %}">{{ group.name }} <span class="badge bg-secondary float-end">{{ group.tweaks|length }}</span></a>
+              {% endfor %}
+            </div>
+          </div>
+          <div class="col-md-9 col-lg-10">
+            <div class="tab-content">
+              {% for group in groups %}
+                <div id="tab-group-{{ group.code }}" role="tabpanel" class="tab-pane fade{% if loop.first %} show active{% endif %}">
+                  {% for tweak in group.tweaks %}
+                    <div class="card mb-3">
+                      <div class="card-header d-flex align-items-center">
+                        <div class="me-auto"><strong>{{ tweak.title }}</strong>{% if tweak.version %} <small class="text-muted">{{ text_version|format(tweak.version) }}</small>{% endif %}</div>
+                        <div class="form-check form-switch mb-0">
+                          <input type="hidden" name="tweaks[{{ tweak.id }}][status]" value="0"/>
+                          <input type="checkbox" name="tweaks[{{ tweak.id }}][status]" value="1" id="input-tweak-{{ tweak.id }}" class="form-check-input"{% if tweak.status %} checked{% endif %}/>
+                          <label for="input-tweak-{{ tweak.id }}" class="form-check-label">{{ entry_tweak }}</label>
+                        </div>
+                      </div>
+                      <div class="card-body">
+                        {% if tweak.description %}<p class="text-muted">{{ tweak.description }}</p>{% endif %}
+                        {% for field in tweak.fields %}{{ field }}{% endfor %}
+                      </div>
+                    </div>
+                  {% endfor %}
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      {% else %}
+        <div class="alert alert-info">{{ text_no_tweaks }}</div>
+      {% endif %}
+    </form>
+  </div>
+</div>
+{{ footer }}

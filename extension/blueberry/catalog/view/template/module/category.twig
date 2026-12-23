@@ -1,0 +1,71 @@
+<div class="rounded-lg border border-gray-200 overflow-hidden">
+
+    {% set count = 0 %}
+
+    {% for category in categories %}
+        {% if category.category_id == category_id %}
+
+            <a href="{{ category.href }}"
+               class="block px-4 py-3 text-sm font-medium text-white bg-blue-600 border-b border-gray-200">
+                {{ category.name }}
+            </a>
+
+            {% if category.children %}
+                {% for child in category.children %}
+                    {% set count = count + 1 %}
+
+                    <div class="child-item {% if count > 6 %}hidden{% endif %}">
+                        {% if child.category_id == child_id %}
+                            <a href="{{ child.href }}"
+                               class="block pl-8 pr-4 py-3 text-sm text-white bg-blue-500 border-b border-gray-200">
+                                - {{ child.name }}
+                            </a>
+                        {% else %}
+                            <a href="{{ child.href }}"
+                               class="block pl-8 pr-4 py-3 text-sm text-gray-700 hover:bg-gray-50 border-b border-gray-200 transition">
+                                - {{ child.name }}
+                            </a>
+                        {% endif %}
+                    </div>
+
+                {% endfor %}
+            {% endif %}
+
+        {% endif %}
+    {% endfor %}
+
+    {% if count > 8 %}
+        <button id="toggleCategories"
+                class="w-full py-3 text-sm font-semibold text-[#6c7fd8] hover:bg-gray-50">
+            Show More
+        </button>
+    {% endif %}
+
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const btn = document.getElementById('toggleCategories');
+
+    if (!btn) return;
+
+    const hiddenItems = document.querySelectorAll('.child-item.hidden');
+    let expanded = false;
+
+    btn.addEventListener('click', function () {
+
+        if (!expanded) {
+            hiddenItems.forEach(item => item.classList.remove('hidden'));
+            btn.textContent = 'Show Less';
+        } else {
+            document.querySelectorAll('.child-item').forEach((item, index) => {
+                if (index >= 6) {
+                    item.classList.add('hidden');
+                }
+            });
+            btn.textContent = 'Show More';
+        }
+
+        expanded = !expanded;
+    });
+});
+</script>

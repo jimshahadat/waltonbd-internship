@@ -1,0 +1,9 @@
+{
+    "name": "Walton ETA History",
+    "version": "1.1.0",
+    "author": "Walton Hi-Tech Industries PLC.",
+    "link": "https://waltonbd.com/",
+    "type": "module",
+    "code": "waltonbd_eta",
+    "description": "Upcoming product ETA tracking with Milestone, change-log, and cron email alerts."
+}

@@ -1,0 +1,213 @@
+<div class="bb-sidebar-block pt-4">
+
+	<div class="bb-sidebar-title mb-[20px] flex items-center justify-between">
+		<h3 class="font-quicksand text-[18px] tracking-[0.03rem] leading-[1.2] font-bold text-[#3d4750]">
+			{{ heading_title }}
+		</h3>
+	</div>
+
+	{% for filter_group in filter_groups %}
+
+		<div class="border-b border-solid border-[#eee] mb-[10px] last:border-b-0">
+
+			<h4 class="text-[16px] font-semibold text-[#3d4750] mb-[10px]">
+				{{ filter_group.name }}
+			</h4>
+
+			<div id="filter-group-{{ filter_group.filter_group_id }}">
+				<ul>
+
+					{% for filter in filter_group.filter %}
+
+						<li class="relative block mb-[8px]">
+
+							<label class="bb-sidebar-block-item relative flex items-center cursor-pointer">
+
+								<input
+										type="checkbox"
+										name="filter[]"
+										value="{{ filter.filter_id }}"
+										id="input-filter-{{ filter.filter_id }}"
+										class="mr-3 h-[18px] w-[18px] rounded border-[#ddd]"
+										{% if filter.filter_id in filter_category %}checked{% endif %}
+								>
+
+								<span class="text-[#777] text-[14px] leading-[20px] font-normal capitalize">
+                                    {{ filter.name }}
+                                </span>
+
+							</label>
+
+						</li>
+
+					{% endfor %}
+
+				</ul>
+			</div>
+
+		</div>
+
+	{% endfor %}
+
+	<div class="text-center">
+        <button
+            type="button"
+            id="button-clear-filters"
+            class="hidden bg-red-500 hover:bg-red-600 text-white font-medium py-1 px-4 rounded-lg transition-all duration-300">
+            <i class="ri-refresh-line mr-2"></i>
+            Reset
+        </button>
+    </div>
+
+</div>
+
+
+<script type="text/javascript"><!--
+    $(document).ready(function () {
+        var baseUrl = '{{ action|escape('js') }}';
+        var debounceTimer = null;
+
+        // Cache stable selectors once — these elements are never destroyed by
+        // the AJAX swap, only #category-products' *contents* are replaced.
+        var $categoryProducts = $('#category-products');
+        var $toggleControls = $('input[name^="filter"], #input-sort, #input-limit');
+        var $clearLink = $('#button-clear-filters');
+        var $slider = $('#slider-range');
+
+        // Price filter starts from whatever the server already rendered
+        // into the slider's data attributes (i.e. the current price_min/
+        // price_max query string, if any).
+        var sliderValueMin = $slider.data('value-min');
+        var sliderValueMax = $slider.data('value-max');
+
+        var priceFilter = {
+            min: (sliderValueMin !== undefined && sliderValueMin !== '') ? parseInt(sliderValueMin, 10) : null,
+            max: (sliderValueMax !== undefined && sliderValueMax !== '') ? parseInt(sliderValueMax, 10) : null
+        };
+
+        function loadCategoryProducts(url) {
+            var separator = url.indexOf('?') > -1 ? '&' : '?';
+            var ajaxUrl = url + separator + 'ajax=1';
+
+            $categoryProducts.css('opacity', '0.5');
+            $toggleControls.prop('disabled', true);
+
+            $.ajax({
+                url: ajaxUrl,
+                type: 'get',
+                dataType: 'json',
+                success: function (json) {
+                    if (json['success']) {
+                        $categoryProducts.html(json['html']);
+                        history.pushState({}, '', url);
+                    }
+                },
+                error: function () {
+                },
+                complete: function () {
+                    $categoryProducts.css('opacity', '1');
+                    $toggleControls.prop('disabled', false);
+                    updateClearLink();
+
+                    // Let main.js know the product list markup was replaced
+                    // so it can reapply the saved grid/list view state.
+                    $(document).trigger('category:updated');
+                }
+            });
+        }
+
+        function appendParam(url, key, value) {
+            var separator = url.indexOf('?') > -1 ? '&' : '?';
+            return url + separator + key + '=' + value;
+        }
+
+        function buildFilterUrl() {
+            var filter = [];
+            $('input[name^="filter"]:checked').each(function () {
+                filter.push(this.value);
+            });
+
+            var url = baseUrl;
+
+            if (filter.length > 0) {
+                url = appendParam(url, 'filter', filter.join(','));
+            }
+
+            if (priceFilter.min !== null) {
+                url = appendParam(url, 'price_min', priceFilter.min);
+            }
+
+            if (priceFilter.max !== null) {
+                url = appendParam(url, 'price_max', priceFilter.max);
+            }
+
+            return url;
+        }
+
+        function updateClearLink() {
+            var hasFilters = $('input[name^="filter"]:checked').length > 0;
+            if (hasFilters) {
+                $clearLink.removeClass('hidden');
+            } else {
+                $clearLink.addClass('hidden');
+            }
+        }
+
+        // Delegated bindings — safe even if any of these controls are ever
+        // re-rendered inside an AJAX response in the future.
+        $(document).on('change', '#input-sort, #input-limit', function () {
+            loadCategoryProducts(this.value);
+        });
+
+        $(document).on('click', '.pagination a', function (e) {
+            e.preventDefault();
+            loadCategoryProducts($(this).attr('href'));
+        });
+
+        $(document).on('change', 'input[name^="filter"]', function () {
+            $('input[name^="filter"][value="' + this.value + '"]').prop('checked', this.checked);
+
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(function () {
+                loadCategoryProducts(buildFilterUrl());
+            }, 300);
+        });
+
+        $(document).on('click', '#button-clear-filters', function () {
+            $('input[name^="filter"]:checked').prop('checked', false);
+            priceFilter = { min: null, max: null };
+            loadCategoryProducts(baseUrl);
+        });
+
+        $(document).on('click', '#apply-price', function () {
+            if (!$slider.hasClass('ui-slider')) {
+                return;
+            }
+
+            var values = $slider.slider('values');
+            priceFilter = { min: values[0], max: values[1] };
+            loadCategoryProducts(buildFilterUrl());
+        });
+
+        $(document).on('click', '#reset-price', function () {
+            if (!$slider.hasClass('ui-slider')) {
+                return;
+            }
+
+            var min = parseInt($slider.data('min'), 10) || 0;
+            var max = parseInt($slider.data('max'), 10) || 0;
+
+            $slider.slider('values', [min, max]);
+            $('#amount').val('৳' + min + ' - ৳' + max);
+            priceFilter = { min: null, max: null };
+            loadCategoryProducts(buildFilterUrl());
+        });
+
+        window.addEventListener('popstate', function () {
+            var url = window.location.href.replace(/[&?]ajax=\d/, '');
+            loadCategoryProducts(url);
+        });
+        
+        updateClearLink();
+    });
+    //--></script>

@@ -1,0 +1,7 @@
+{
+	"name": "Variant Parent Linker",
+	"description": "Lets an admin turn an already-existing, standalone main product into a variant of another existing main product, from the product edit form's Links tab - without going through OpenCart's built-in Add Variant flow (which only creates brand-new variant products) and without inheriting/overwriting any of the product's own data.",
+	"version": "1.0.0",
+	"author": "Blueberry",
+	"link": ""
+}

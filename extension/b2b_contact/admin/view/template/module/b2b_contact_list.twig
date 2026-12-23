@@ -1,0 +1,43 @@
+<div class="table-responsive">
+  <table class="table table-bordered table-hover">
+    <thead>
+      <tr>
+        <td class="text-start">{{ column_label }}</td>
+        <td class="text-start">{{ column_note }}</td>
+        <td class="text-end">{{ column_sort_order }}</td>
+        <td class="text-start">{{ column_status }}</td>
+        <td class="text-end">{{ column_action }}</td>
+      </tr>
+    </thead>
+    <tbody>
+      {% if contacts %}
+        {% for contact in contacts %}
+          <tr>
+            <td class="text-start">{{ contact.label }}</td>
+            <td class="text-start"><span class="fst-italic" style="color: #6f42c1;">{{ contact.note }}</span></td>
+            <td class="text-end">{{ contact.sort_order }}</td>
+            <td class="text-start">
+              {% if contact.enabled %}
+                <span class="badge bg-success">{{ contact.status }}</span>
+              {% else %}
+                <span class="badge bg-warning">{{ contact.status }}</span>
+              {% endif %}
+            </td>
+            <td class="text-end text-nowrap">
+              <button type="button" data-id="{{ contact.b2b_contact_id }}" data-bs-toggle="tooltip" title="{{ button_edit }}" class="btn btn-primary btn-sm b2b-edit"><i class="fa-solid fa-pencil"></i></button>
+              <button type="button" data-id="{{ contact.b2b_contact_id }}" data-bs-toggle="tooltip" title="{{ button_delete }}" class="btn btn-danger btn-sm b2b-delete"><i class="fa-regular fa-trash-can"></i></button>
+            </td>
+          </tr>
+        {% endfor %}
+      {% else %}
+        <tr>
+          <td class="text-center" colspan="5">{{ text_no_results }}</td>
+        </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+<div class="row">
+  <div class="col-sm-6 text-start">{{ pagination }}</div>
+  <div class="col-sm-6 text-end">{{ results }}</div>
+</div>

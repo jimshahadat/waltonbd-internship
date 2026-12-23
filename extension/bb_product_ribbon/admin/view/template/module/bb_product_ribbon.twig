@@ -1,0 +1,107 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <button type="button" id="button-save" data-bs-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i></button>
+        <a href="{{ back }}" data-bs-toggle="tooltip" title="{{ button_back }}" class="btn btn-light"><i class="fa-solid fa-reply"></i></a>
+      </div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div class="card mb-3">
+      <div class="card-header"><i class="fa-solid fa-gear"></i> General Settings</div>
+      <div class="card-body">
+        <div class="row mb-3">
+          <label class="col-sm-2 col-form-label">{{ entry_status }}</label>
+          <div class="col-sm-10">
+            <div class="form-check form-switch form-switch-lg">
+              <input type="hidden" name="module_bb_product_ribbon_status" value="0" />
+              <input type="checkbox" name="module_bb_product_ribbon_status" id="input-status" value="1" class="form-check-input"{% if module_bb_product_ribbon_status %} checked{% endif %} />
+              <label class="form-check-label" for="input-status"></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="fa-solid fa-tags"></i> Ribbon Options</span>
+        <a href="{{ option_url }}" class="btn btn-sm btn-primary"><i class="fa-solid fa-pen-to-square"></i> {{ button_manage }}</a>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th>{{ column_label }}</th>
+                <th>{{ column_value }}</th>
+                <th>{{ column_preview }}</th>
+                <th class="text-end">{{ column_sort_order }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if options %}
+                {% for option in options %}
+                <tr>
+                  <td>{{ option.label }}</td>
+                  <td><code>{{ option.value }}</code></td>
+                  <td>
+                    <span class="badge" style="background-color: {{ option.bg_color }}; color: {{ option.text_color }}; font-size: 13px; padding: 6px 14px; border-radius: 25px 0 40px 25px;">
+                      {{ option.label }}
+                    </span>
+                  </td>
+                  <td class="text-end">{{ option.sort_order }}</td>
+                </tr>
+                {% endfor %}
+              {% else %}
+                <tr><td colspan="4" class="text-center py-3 text-muted">{{ text_no_results }}</td></tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+$('#button-save').on('click', function () {
+    var element = this;
+    var status = $('input[name="module_bb_product_ribbon_status"]:last').is(':checked') ? 1 : 0;
+
+    $.ajax({
+        url: '{{ save }}',
+        type: 'POST',
+        data: { module_bb_product_ribbon_status: status },
+        dataType: 'json',
+        beforeSend: function () {
+            $(element).prop('disabled', true);
+        },
+        complete: function () {
+            $(element).prop('disabled', false);
+        },
+        success: function (json) {
+            $('.alert-dismissible').remove();
+
+            if (json['error'] && json['error']['warning']) {
+                $('#alert').prepend('<div class="alert alert-danger alert-dismissible"><i class="fa-solid fa-circle-exclamation"></i> ' + json['error']['warning'] + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+            }
+
+            if (json['success']) {
+                $('#alert').prepend('<div class="alert alert-success alert-dismissible"><i class="fa-solid fa-circle-check"></i> ' + json['success'] + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+            }
+        },
+        error: function (xhr) {
+            $('#alert').prepend('<div class="alert alert-danger alert-dismissible"><i class="fa-solid fa-circle-exclamation"></i> ' + xhr.status + ': ' + xhr.statusText + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+        }
+    });
+});
+</script>
+{{ footer }}

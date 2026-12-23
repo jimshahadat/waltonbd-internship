@@ -1,0 +1,112 @@
+{# ETA info box — 2-column layout inside the ETA History tab.
+   Left column: dates, description, people, mode.
+   Right column: parts, status, price, sample, note, reason, last updated. #}
+<div class="wbd-eta-box mb-[24px] rounded-[12px] border border-[#e5e7eb] bg-[#fbfbfe] p-[20px]">
+
+  {# ---- header ---- #}
+  <div class="mb-[14px] pb-[12px] border-b border-[#e5e7eb]">
+    <h4 class="font-quicksand text-[20px] font-bold leading-[1.2] text-[#3d4750] mb-[2px]">{{ heading_title }}</h4>
+    {% if latest.title %}
+      <p class="text-[15px] font-semibold text-[#6c7fd8] mb-0">{{ latest.title }}</p>
+    {% endif %}
+  </div>
+
+  {# ---- 2-column grid ---- #}
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-x-[32px] gap-y-0 text-[13.5px] leading-[2] text-[#686e7d]">
+
+    {# ===== LEFT COLUMN ===== #}
+    <div>
+      {# Model #}
+      <p class="flex gap-[6px]">
+        <span class="font-semibold text-[#3d4750] min-w-[130px] shrink-0">{{ text_eta_model }}:</span>
+        <span>{{ model }}</span>
+      </p>
+
+      {# Entry Date & ETA Date #}
+      <p class="flex flex-wrap gap-[6px] mt-[4px]">
+        <span class="font-semibold text-[#3d4750] min-w-[130px] shrink-0">{{ text_eta_entry_date }}:</span>
+        <span class="text-[#1a7f37] font-medium">{{ entry_date }}</span>
+      </p>
+      <p class="flex flex-wrap gap-[6px]">
+        <span class="font-semibold text-[#3d4750] min-w-[130px] shrink-0">{{ text_eta_eta_date }}:</span>
+        <span class="text-[#c62828] font-medium">{{ eta_date }}</span>
+      </p>
+
+      {# Description #}
+      <p class="flex gap-[6px] mt-[6px]">
+        <span class="font-semibold text-[#3d4750] min-w-[130px] shrink-0">{{ text_eta_description }}:</span>
+        <span>{{ latest.eta_description }}</span>
+      </p>
+
+      {# People #}
+      <p class="flex gap-[6px] mt-[6px]">
+        <span class="font-semibold text-[#3d4750] min-w-[130px] shrink-0">{{ text_eta_informed_by }}:</span>
+        <span>{{ latest.inform_by }}</span>
+      </p>
+      <p class="flex gap-[6px]">
+        <span class="font-semibold text-[#3d4750] min-w-[130px] shrink-0">{{ text_eta_proposed_by }}:</span>
+        <span>{{ latest.proposed_by }}</span>
+      </p>
+      <p class="flex gap-[6px]">
+        <span class="font-semibold text-[#3d4750] min-w-[130px] shrink-0">{{ text_eta_model_manager }}:</span>
+        <span>{{ latest.model_manager }}</span>
+      </p>
+
+      {# Mode #}
+      <p class="flex gap-[6px] mt-[6px]">
+        <span class="font-semibold text-[#3d4750] min-w-[130px] shrink-0">{{ text_eta_mode }}:</span>
+        <span>{{ latest.eta_mode }}</span>
+      </p>
+    </div>
+
+    {# ===== RIGHT COLUMN ===== #}
+    <div>
+      {# Parts #}
+      <p class="flex gap-[6px]">
+        <span class="font-semibold text-[#3d4750] min-w-[150px] shrink-0">{{ text_eta_manufacturing }}:</span>
+        <span>{{ latest.eta_manufacturing_parts }}</span>
+      </p>
+      <p class="flex gap-[6px]">
+        <span class="font-semibold text-[#3d4750] min-w-[150px] shrink-0">{{ text_eta_import_parts }}:</span>
+        <span>{{ latest.eta_import_parts }}</span>
+      </p>
+      <p class="flex gap-[6px]">
+        <span class="font-semibold text-[#3d4750] min-w-[150px] shrink-0">{{ text_eta_local_parts }}:</span>
+        <span>{{ latest.eta_local_parts }}</span>
+      </p>
+
+      {# Status + Price #}
+      <p class="flex gap-[6px] mt-[6px]">
+        <span class="font-semibold text-[#3d4750] min-w-[150px] shrink-0">{{ text_eta_current_status }}:</span>
+        <span class="font-medium text-[#6c7fd8]">{{ latest.eta_status }}</span>
+      </p>
+      <p class="flex gap-[6px]">
+        <span class="font-semibold text-[#3d4750] min-w-[150px] shrink-0">{{ text_eta_price_range }}:</span>
+        <span>{{ latest.eta_price_range }}</span>
+      </p>
+      <p class="flex gap-[6px]">
+        <span class="font-semibold text-[#3d4750] min-w-[150px] shrink-0">{{ text_eta_reference }}:</span>
+        <span>{{ latest.eta_reference_sample }}</span>
+      </p>
+
+      {# Additional Note #}
+      <p class="flex gap-[6px] mt-[6px]">
+        <span class="font-semibold text-[#3d4750] min-w-[150px] shrink-0">{{ text_eta_additional_note }}:</span>
+        <span>{{ latest.eta_additional_note }}</span>
+      </p>
+
+      {# Reason #}
+      <p class="flex gap-[6px]">
+        <span class="font-semibold text-[#3d4750] min-w-[150px] shrink-0">{{ text_eta_reason }}:</span>
+        <span>{{ latest.reason }}</span>
+      </p>
+
+      {# Last Updated #}
+      <p class="flex gap-[6px] mt-[6px] text-[#1a7f37]">
+        <span class="font-semibold min-w-[150px] shrink-0">{{ text_eta_last_updated }}:</span>
+        <span>{{ latest.created_at_format }}</span>
+      </p>
+    </div>
+
+  </div>{# end 2-col grid #}
+</div>

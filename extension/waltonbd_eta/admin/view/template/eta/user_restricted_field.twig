@@ -1,0 +1,21 @@
+<div id="tab-eta-access" class="tab-pane">
+  <div class="alert alert-info">{{ text_restricted_intro }}</div>
+
+  <div class="row mb-3">
+    <label class="col-sm-2 col-form-label">{{ entry_restricted }}</label>
+    <div class="col-sm-10">
+      {% if categories %}
+        <div class="border rounded p-3">
+          {% for c in categories %}
+            <div class="form-check">
+              <input type="checkbox" name="restricted_category[]" value="{{ c.category_id }}" id="input-eta-access-{{ c.category_id }}" class="form-check-input"{% if c.checked %} checked{% endif %}/>
+              <label for="input-eta-access-{{ c.category_id }}" class="form-check-label">{{ c.name }}</label>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="text-muted">{{ text_no_restricted }}</div>
+      {% endif %}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+{% if categories %}
+	<ul class="hidden lg:grid lg:grid-cols-4 gap-2 lg:py-4 sub-menu w-full min-w-[auto] static opacity-100">
+		{% for category in categories %}
+			<li class="flex items-center leading-[28px] relative">
+				<a href="{{ category.href }}"
+				   class="transition-all duration-[0.3s] ease-in-out font-Poppins py-[10px] leading-[22px] text-[14px] font-normal tracking-[0.03rem] text-[#686e7d] hover:text-[#6c7fd8] capitalize">
+					{{ category.name }}
+				</a>
+			</li>
+		{% endfor %}
+	</ul>
+{% endif %}

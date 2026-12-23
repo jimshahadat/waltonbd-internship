@@ -1,0 +1,56 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <a href="{{ add }}" data-bs-toggle="tooltip" title="{{ button_add }}" class="btn btn-primary"><i class="fa-solid fa-plus"></i></a>
+        <button type="button" form="form-manager" formaction="{{ delete }}" data-bs-toggle="tooltip" title="{{ button_delete }}" class="btn btn-danger" onclick="confirm('{{ text_confirm }}') ? $('#form-manager').submit() : false;"><i class="fa-solid fa-trash-can"></i></button>
+      </div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div id="alert"></div>
+    <div class="card">
+      <div class="card-header"><i class="fa-solid fa-list"></i> {{ text_list }}</div>
+      <div class="card-body">
+        <form id="form-manager">
+          <div id="manager"> {{ list }} </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+$('#manager').on('click', 'thead a, .pagination a', function (e) {
+    e.preventDefault();
+    $('#manager').load(this.href);
+});
+
+// Delete via AJAX
+$('#form-manager').on('submit', function (e) {
+    e.preventDefault();
+});
+document.querySelector('button[formaction]')?.addEventListener('click', function () {
+    var form = document.getElementById('form-manager');
+    fetch(this.getAttribute('formaction'), { method: 'POST', body: new FormData(form), headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+        .then(r => r.json())
+        .then(json => {
+            var alertEl = document.getElementById('alert');
+            alertEl.innerHTML = '';
+            if (json.error) {
+                alertEl.innerHTML = '<div class="alert alert-danger"><i class="fa-solid fa-circle-exclamation"></i> ' + json.error + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>';
+            }
+            if (json.success) {
+                alertEl.innerHTML = '<div class="alert alert-success"><i class="fa-solid fa-circle-check"></i> ' + json.success + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>';
+                $('#manager').load($('#manager a[href*="\\.list"]').first().attr('href') || location.href);
+            }
+        });
+});
+</script>
+{{ footer }}

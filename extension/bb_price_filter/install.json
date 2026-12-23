@@ -1,0 +1,7 @@
+{
+    "name": "Price Filter",
+    "description": "Storefront price-range filtering: category listing price-range slider, price-aware product listing/count queries, and zero-count hiding on the sidebar filter and sub-category widgets. Injected/loaded entirely via its own model and events - no core file carries this extension's logic.",
+    "version": "1.0.0",
+    "author": "Walton Hi-Tech Industries PLC.",
+    "link": "https://waltonbd.com/"
+}

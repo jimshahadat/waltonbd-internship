@@ -1,0 +1,108 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <a href="{{ add }}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> {{ button_add }}</a>
+        <button type="button" id="button-delete" data-bs-toggle="tooltip" title="{{ button_delete }}" class="btn btn-danger"><i class="fa-solid fa-trash-can"></i></button>
+        <a href="{{ back }}" data-bs-toggle="tooltip" title="{{ button_back }}" class="btn btn-light"><i class="fa-solid fa-reply"></i></a>
+      </div>
+      <h1>{{ heading_title_option }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div class="card">
+      <div class="card-header"><i class="fa-solid fa-tags"></i> {{ heading_title_option }}</div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <td style="width:1px"><input type="checkbox" id="checkbox-all" onclick="$('input[name*=\'selected\']').prop('checked', this.checked);" /></td>
+                <th>{{ column_label }}</th>
+                <th>{{ column_value }}</th>
+                <th>{{ column_preview }}</th>
+                <th>{{ column_status }}</th>
+                <th class="text-end">{{ column_sort_order }}</th>
+                <th class="text-end">{{ column_action }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if options %}
+                {% for option in options %}
+                <tr>
+                  <td><input type="checkbox" name="selected[]" value="{{ option.option_id }}" /></td>
+                  <td>{{ option.label }}</td>
+                  <td><code>{{ option.value }}</code></td>
+                  <td>
+                    <span class="badge" style="background-color: {{ option.bg_color }}; color: {{ option.text_color }}; font-size: 13px; padding: 6px 14px; border-radius: 25px 0 40px 25px;">
+                      &#9679; {{ option.label }}
+                    </span>
+                  </td>
+                  <td>
+                    {% if option.status %}
+                      <span class="badge bg-success">{{ text_enabled }}</span>
+                    {% else %}
+                      <span class="badge bg-secondary">{{ text_disabled }}</span>
+                    {% endif %}
+                  </td>
+                  <td class="text-end">{{ option.sort_order }}</td>
+                  <td class="text-end">
+                    <a href="{{ option.edit }}" class="btn btn-primary btn-sm"><i class="fa-solid fa-pencil"></i></a>
+                  </td>
+                </tr>
+                {% endfor %}
+              {% else %}
+                <tr><td colspan="7" class="text-center py-4 text-muted">{{ text_no_results }}</td></tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+$('#button-delete').on('click', function () {
+    var selected = [];
+    $('input[name="selected[]"]:checked').each(function () {
+        selected.push($(this).val());
+    });
+
+    if (!selected.length) {
+        alert('Please select at least one item.');
+        return;
+    }
+
+    if (!confirm('{{ text_confirm }}')) {
+        return;
+    }
+
+    $.ajax({
+        url: '{{ delete }}',
+        type: 'POST',
+        data: { selected: selected },
+        dataType: 'json',
+        success: function (json) {
+            $('.alert-dismissible').remove();
+
+            if (json['success']) {
+                location.reload();
+            }
+
+            if (json['error']) {
+                $('#alert').prepend('<div class="alert alert-danger alert-dismissible"><i class="fa-solid fa-circle-exclamation"></i> ' + json['error'] + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+            }
+        },
+        error: function (xhr) {
+            $('#alert').prepend('<div class="alert alert-danger alert-dismissible"><i class="fa-solid fa-circle-exclamation"></i> ' + xhr.status + ': ' + xhr.statusText + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+        }
+    });
+});
+</script>
+{{ footer }}

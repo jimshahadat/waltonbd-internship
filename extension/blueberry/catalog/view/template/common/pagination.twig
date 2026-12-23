@@ -1,0 +1,56 @@
+<ul class="flex flex-wrap items-center pagination">
+
+	{% if first %}
+		<li class="leading-[28px] mr-[6px]">
+			<a href="{{ first }}"
+			   class="transition-all duration-[0.3s] ease-in-out px-[10px] h-[32px] bg-[#f8f8fb] text-[#777] border border-[#eee] rounded-[10px] flex items-center justify-center hover:bg-[#3d4750] hover:text-white">
+				|&lt; <span class="hidden lg:flex">First</span>
+			</a>
+		</li>
+	{% endif %}
+
+	{% if prev %}
+		<li class="leading-[28px] mr-[6px]">
+			<a href="{{ prev }}"
+			   class="transition-all duration-[0.3s] ease-in-out px-[10px] h-[32px] bg-[#f8f8fb] text-[#777] border border-[#eee] rounded-[10px] flex items-center justify-center hover:bg-[#3d4750] hover:text-white">
+				&lt; <span class="hidden lg:flex">Previous</span>
+			</a>
+		</li>
+	{% endif %}
+
+	{% for link in links %}
+		{% if link.page == page %}
+			<li class="leading-[28px] mr-[6px]">
+                <span class="w-[32px] h-[32px] bg-[#3d4750] text-white border border-[#3d4750] rounded-[10px] flex items-center justify-center text-[15px]">
+                    {{ link.page }}
+                </span>
+			</li>
+		{% else %}
+			<li class="leading-[28px] mr-[6px]">
+				<a href="{{ link.href }}"
+				   class="transition-all duration-[0.3s] ease-in-out w-[32px] h-[32px] font-light text-[#777] bg-[#f8f8fb] border border-[#eee] rounded-[10px] flex items-center justify-center text-[15px] hover:bg-[#3d4750] hover:text-white">
+					{{ link.page }}
+				</a>
+			</li>
+		{% endif %}
+	{% endfor %}
+
+	{% if next %}
+		<li class="leading-[28px] mr-[6px]">
+			<a href="{{ next }}"
+			   class="transition-all duration-[0.3s] ease-in-out px-[10px] h-[32px] bg-[#f8f8fb] text-[#777] border border-[#eee] rounded-[10px] flex items-center justify-center hover:bg-[#3d4750] hover:text-white">
+				<span class="hidden lg:flex">Next</span> &gt;
+			</a>
+		</li>
+	{% endif %}
+
+	{% if last %}
+		<li class="leading-[28px]">
+			<a href="{{ last }}"
+			   class="transition-all duration-[0.3s] ease-in-out px-[10px] h-[32px] bg-[#f8f8fb] text-[#777] border border-[#eee] rounded-[10px] flex items-center justify-center hover:bg-[#3d4750] hover:text-white">
+				<span class="hidden lg:flex">Last</span> &gt;|
+			</a>
+		</li>
+	{% endif %}
+
+</ul>

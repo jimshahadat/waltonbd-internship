@@ -1,0 +1,33 @@
+{# Milestone tab pane - injected into the storefront product page tab-contents wrapper. #}
+<div id="milestone" class="tab-content hidden">
+  <div class="overflow-x-auto">
+    <table class="w-full border-collapse text-[13px] text-[#686e7d]">
+      <thead>
+        <tr class="bg-[#f7f8ff] text-[#3d4750]">
+          <th class="border border-[#e5e7eb] px-3 py-2 text-center" style="width:50px;">SL</th>
+          <th class="border border-[#e5e7eb] px-3 py-2 text-left">Task Name</th>
+          <th class="border border-[#e5e7eb] px-3 py-2 text-center" style="width:120px;">Duration (Days)</th>
+          <th class="border border-[#e5e7eb] px-3 py-2 text-left" style="width:110px;">Start</th>
+          <th class="border border-[#e5e7eb] px-3 py-2 text-left" style="width:110px;">Finish</th>
+          <th class="border border-[#e5e7eb] px-3 py-2 text-left">Remarks</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in milestones %}
+          <tr class="align-top">
+            <td class="border border-[#e5e7eb] px-3 py-2 text-center">{{ loop.index }}</td>
+            <td class="border border-[#e5e7eb] px-3 py-2">{{ m.task_name }}</td>
+            <td class="border border-[#e5e7eb] px-3 py-2 text-center">{{ m.duration }}</td>
+            <td class="border border-[#e5e7eb] px-3 py-2">{{ m.start_date_format }}</td>
+            <td class="border border-[#e5e7eb] px-3 py-2">{{ m.finish_date_format }}</td>
+            <td class="border border-[#e5e7eb] px-3 py-2">{{ m.remarks }}</td>
+          </tr>
+        {% else %}
+          <tr>
+            <td class="border border-[#e5e7eb] px-3 py-2 text-center" colspan="6">No milestone data available.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>

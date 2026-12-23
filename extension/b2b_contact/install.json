@@ -1,0 +1,7 @@
+{
+	"name": "B2B Contact Information",
+	"description": "Manage B2B contact information and assign it to categories or to individual products. Assigned contacts are shown in the product page \"Buy From\" popup under the B2B option. Supports applying a category rule to its child categories, excluding individual products, and overriding the category contacts on a single product.",
+	"version": "1.1.0",
+	"author": "Walton Hi-Tech Industries PLC.",
+	"link": "https://waltonbd.com/"
+}

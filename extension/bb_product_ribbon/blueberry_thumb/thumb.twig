@@ -1,0 +1,96 @@
+<div class="product-thumb pro-bb-content w-full" data-aos="fade-up" data-aos-duration="1000">
+    <div class="bb-pro-box bg-[#fff] border-[1px] border-solid border-[#eee] rounded-[20px]">
+      <div class="bb-pro-img overflow-hidden relative border-b-[1px] border-solid border-[#eee] z-[4]">
+            <a href="{{ href }}">
+                <div class="mt-2 ml-2 h-[40px]">
+                    {% if product_ribbon %}
+                    {% set ribbon_bg   = ribbon_bg_color is defined and ribbon_bg_color   ? ribbon_bg_color   : '#000000' %}
+                    {% set ribbon_text = ribbon_text_color is defined and ribbon_text_color ? ribbon_text_color : '#ffffff' %}
+                    <div class="inline-flex items-center text-[12px] pl-1 pr-6 py-1 rounded-[25px_0px_40px_25px]"
+                         style="background-color: {{ ribbon_bg }}; color: {{ ribbon_text }};">
+                        <div class="w-5 h-5 bg-white rounded-full flex-shrink-0 mr-2"></div>
+                        <span class="tracking-wide">{{ product_ribbon }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+
+              <div class="inner-img relative block overflow-hidden pointer-events-none rounded-t-[20px]">
+                  <img class="main-img transition-all duration-[0.3s] ease-in-out w-full" src="{{ thumb }}" alt="{{ name }}" title="{{ name }}" >
+                  {% if hover_thumb %}
+                  <img class="hover-img transition-all duration-[0.3s] ease-in-out absolute z-[2] top-[0] left-[0] opacity-[0] w-full" src="{{ hover_thumb }}"
+                      alt="{{ name }}">
+                  {% endif %}
+              </div>
+            </a>
+            <form method="post"
+                data-oc-toggle="ajax">
+                <ul class="bb-pro-actions transition-all duration-300 ease-in-out my-0 absolute z-[9] left-0 right-0 bottom-0 flex flex-row items-center justify-center opacity-0 group-hover:opacity-100 max-md:opacity-100 max-md:left-auto max-md:right-[10px] max-md:bottom-[10px] max-md:justify-end">
+                    <!-- WISHLIST -->
+                    {# <li class="w-[35px] h-[35px] mx-[2px] flex items-center justify-center bg-white border border-gray-200 rounded-[10px] hover:bg-red-50 transition">
+
+                        <button type="submit"
+                            formaction="{{ wishlist_add }}"
+                            title="{{ button_wishlist }}"
+                            class="w-full h-full flex items-center justify-center">
+
+                            <i class="ri-heart-line text-[18px] text-gray-600 hover:text-red-500 transition"></i>
+                        </button>
+
+                    </li> #}
+
+                    <!-- QUICK VIEW (NO FORM ACTION NEEDED) -->
+                    <li class="w-[35px] h-[35px] mx-[2px] flex items-center justify-center bg-white border border-gray-200 rounded-[10px] hover:bg-blue-50 transition">
+
+                        <a href="javascript:void(0)"
+                        class="bb-modal-toggle w-full h-full flex items-center justify-center"
+                        title="Quick View"
+                        data-product-id="{{product_id}}">
+
+                            <i class="ri-eye-line text-[18px] text-gray-600 hover:text-blue-500 transition"></i>
+                        </a>
+
+                    </li>
+
+                    <!-- COMPARE -->
+                    <li class="w-[35px] h-[35px] mx-[2px] flex items-center justify-center bg-white border border-gray-200 rounded-[10px] hover:bg-purple-50 transition">
+
+                        <button type="submit"
+                            formaction="{{ compare_add }}"
+                            title="{{ button_compare }}"
+                            class="commonModal w-full h-full flex items-center justify-center">
+
+                            <i class="ri-repeat-line text-[18px] text-gray-600 hover:text-purple-500 transition"></i>
+                        </button>
+
+                    </li>
+
+                </ul>
+
+                <!-- hidden fields (VERY IMPORTANT for OpenCart) -->
+                <input type="hidden" name="product_id" value="{{ product_id }}"/>
+
+            </form>
+      </div>
+      <div class="bb-pro-contact p-[20px]">
+          <h4 class="bb-pro-title mb-[8px] text-[16px] leading-[18px]">
+          <a href="{{ href }}" class="transition-all duration-[0.3s] ease-in-out font-quicksand w-full block whitespace-nowrap overflow-hidden text-ellipsis text-[15px] leading-[18px] text-[#3d4750] font-semibold tracking-[0.03rem]">{{ name }}</a></h4>
+          <p class="hidden font-Poppins text-[14px] text-[#686e7d] font-light leading-[28px] tracking-[0.03rem]">
+              {{ description }}
+          </p>
+          {% if price %}
+          <div class="bb-price flex flex-wrap justify-between">
+               {% if not special %}
+              <div class="inner-price mx-[-3px]">
+                  <span class="new-price px-[3px] text-[16px] text-[#686e7d] font-bold">{{ price }}</span>
+              </div>
+              {% else %}
+              <div class="inner-price mx-[-3px]">
+                  <span class="new-price px-[3px] text-[16px] text-[#686e7d] font-bold">{{ special }}</span>
+                  <span class="old-price px-[3px] text-[14px] text-[#686e7d] line-through">{{ price }}</span>
+              </div>
+              {% endif %}
+          </div>
+          {% endif %}
+      </div>
+  </div>
+</div>

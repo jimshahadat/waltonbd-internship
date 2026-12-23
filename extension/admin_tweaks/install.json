@@ -1,0 +1,7 @@
+{
+    "name": "Admin Tweaks",
+    "description": "Option framework for small admin/storefront customisations (tweaks). Each tweak can be enabled, disabled and configured from one settings page, without editing OpenCart core files.",
+    "version": "0.8.0",
+    "author": "Walton Hi-Tech Industries PLC.",
+    "link": "https://waltonbd.com"
+}

@@ -1,0 +1,36 @@
+<div class="table-responsive">
+  <table class="table table-bordered table-hover">
+    <thead>
+      <tr>
+        <td style="width:1px;" class="text-center"><input type="checkbox" onclick="$('input[name*=\'selected\']').prop('checked', this.checked);"/></td>
+        <td class="text-start">{% if sort == 'name' %}<a href="{{ sort_name }}" class="{{ order|lower }}">{{ column_name }}</a>{% else %}<a href="{{ sort_name }}">{{ column_name }}</a>{% endif %}</td>
+        <td class="text-start">{% if sort == 'emp_id' %}<a href="{{ sort_emp_id }}" class="{{ order|lower }}">{{ column_emp_id }}</a>{% else %}<a href="{{ sort_emp_id }}">{{ column_emp_id }}</a>{% endif %}</td>
+        <td class="text-start">{{ column_product_group }}</td>
+        <td class="text-start">{% if sort == 'status' %}<a href="{{ sort_status }}" class="{{ order|lower }}">{{ column_status }}</a>{% else %}<a href="{{ sort_status }}">{{ column_status }}</a>{% endif %}</td>
+        <td class="text-end">{% if sort == 'sort_order' %}<a href="{{ sort_sort_order }}" class="{{ order|lower }}">{{ column_sort_order }}</a>{% else %}<a href="{{ sort_sort_order }}">{{ column_sort_order }}</a>{% endif %}</td>
+        <td class="text-end">{{ column_action }}</td>
+      </tr>
+    </thead>
+    <tbody>
+      {% if managers %}
+        {% for manager in managers %}
+          <tr>
+            <td class="text-center"><input type="checkbox" name="selected[]" value="{{ manager.manager_id }}"/></td>
+            <td class="text-start">{{ manager.name }}</td>
+            <td class="text-start">{{ manager.emp_id }}</td>
+            <td class="text-start">{{ manager.product_group }}</td>
+            <td class="text-start">{% if manager.status %}<span class="badge bg-success">{{ text_enabled }}</span>{% else %}<span class="badge bg-danger">{{ text_disabled }}</span>{% endif %}</td>
+            <td class="text-end">{{ manager.sort_order }}</td>
+            <td class="text-end"><a href="{{ manager.edit }}" data-bs-toggle="tooltip" title="{{ button_edit }}" class="btn btn-primary"><i class="fa-solid fa-pencil"></i></a></td>
+          </tr>
+        {% endfor %}
+      {% else %}
+        <tr><td class="text-center" colspan="7">{{ text_no_results }}</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+<div class="row">
+  <div class="col-sm-6 text-start">{{ pagination }}</div>
+  <div class="col-sm-6 text-end">{{ results }}</div>
+</div>

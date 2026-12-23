@@ -1,0 +1,1053 @@
+{{ header }}
+
+<div id="information-contact" class="max-w-[1320px] mx-auto px-0 lg:px-4">
+
+    <!-- Breadcrumb -->
+    <section class="section-breadcrumb mb-[20px] max-[1320px]:mb-[15px] border-b border-solid border-[#eee] bg-[#f8f8fb]">
+        <div class="flex flex-wrap justify-between relative items-center mx-auto min-[1400px]:max-w-[1320px] min-[1200px]:max-w-[1140px] min-[992px]:max-w-[960px] min-[768px]:max-w-[720px] min-[576px]:max-w-[540px]">
+            <div class="flex flex-wrap w-full">
+                <div class="w-full px-[12px]">
+                    <div class="flex flex-wrap w-full bb-breadcrumb-inner m-0 py-[10px] items-center">
+                        <div class="w-full px-[12px]">
+                            <ul class="bb-breadcrumb-list mx-[-5px] flex justify-start max-[767px]:justify-center flex-wrap">
+
+                                <li class="bb-breadcrumb-item text-[14px] font-normal px-[5px]">
+                                    <a href="{{ base }}"
+                                       class="font-Poppins text-[14px] leading-[28px] tracking-[0.03rem] font-semibold text-[#686e7d] hover:text-[#123886] transition-all duration-300">
+                                        Home
+                                    </a>
+                                </li>
+
+                                {% for breadcrumb in breadcrumbs %}
+
+                                    {% if not loop.first %}
+                                        <li class="text-[14px] font-normal px-[5px]">
+                                            <i class="ri-arrow-right-double-fill text-[14px] font-semibold leading-[28px]"></i>
+                                        </li>
+                                    {% endif %}
+
+                                    <li class="bb-breadcrumb-item px-[5px]">
+
+                                        {% if loop.last %}
+
+                                            <span class="font-Poppins text-[#686e7d] text-[14px] leading-[28px] font-normal tracking-[0.03rem]">
+                                                {{ breadcrumb.text }}
+                                            </span>
+
+                                        {% else %}
+
+                                            <a href="{{ breadcrumb.href }}"
+                                               class="font-Poppins text-[14px] leading-[28px] tracking-[0.03rem] font-semibold text-[#686e7d] hover:text-[#123886] transition-all duration-300">
+                                                {{ breadcrumb.text }}
+                                            </a>
+
+                                        {% endif %}
+
+                                    </li>
+
+                                {% endfor %}
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- MAIN WRAPPER -->
+    <div class="mx-auto max-w-[1320px] bg-white shadow-xl">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+
+            <!-- Premium Header Banner -->
+            <div class="bg-[#123886] rounded-2xl p-6 md:p-8 flex flex-col md:flex-row justify-between items-center text-white shadow-lg mb-8 gap-5">
+
+                <!-- Title -->
+                <div class="text-center md:text-left">
+                    <h1 class="text-3xl md:text-4xl font-bold uppercase tracking-wide">
+                        Get in Touch
+                    </h1>
+
+                    <p class="text-blue-200 mt-1 text-sm md:text-base">
+                        We're here to help you, every step of the way.
+                    </p>
+                </div>
+
+
+                <!-- 365 Days Service -->
+                <div class="flex items-center bg-blue-800/50 px-6 py-3 rounded-full border border-blue-400/30">
+
+                    <i class="ri-customer-service-2-line text-4xl mr-4 text-blue-300"></i>
+
+                    <div class="text-center">
+                        <div class="text-2xl font-black italic tracking-wider text-yellow-400">
+                            365
+                            <span class="text-sm font-bold text-white not-italic">
+                                DAYS
+                            </span>
+                        </div>
+
+                        <div class="text-xs font-bold tracking-widest uppercase">
+                            Service
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- Helpline -->
+                <div class="bg-blue-900/50 p-4 rounded-xl border border-blue-700/50 flex items-center">
+
+                    <div class="mr-4 bg-blue-700 p-3 rounded-full shrink-0">
+                        <i class="ri-phone-line text-xl"></i>
+                    </div>
+
+                    <div>
+
+                        <div class="text-sm text-blue-200">
+                            Helpline:
+                            <span class="font-bold text-white text-lg">
+                                16267
+                            </span>
+                        </div>
+
+                        <div class="text-sm text-blue-200">
+                            Toll Free:
+                            <span class="font-bold text-white">
+                                08000016267
+                            </span>
+                        </div>
+
+                        <div class="text-xs text-blue-300 mt-1">
+                            Operation Hour: 7:00 AM to 11:00 PM
+                            (BD Time- GMT+6)
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Main Content -->
+            <div class="flex flex-col md:flex-row gap-6">
+
+                <!-- TAB MENU -->
+                <div class="w-full md:w-1/4 flex flex-col gap-2" id="tab-menu">
+
+                    <!-- Corporate -->
+                    <button
+                        type="button"
+                        onclick="switchTab('tab-corporate', this)"
+                        class="tab-btn active w-full text-left px-5 py-4 bg-[#123886] text-white border border-[#123886] rounded-xl shadow-sm font-semibold flex justify-between items-center transition-all duration-200 hover:border-blue-300 group">
+
+                        <span class="flex items-center gap-3">
+                            <i class="ri-building-4-line text-white transition-colors"></i>
+                            Corporate Office &amp; Depts.
+                        </span>
+
+                        <i class="ri-arrow-right-s-line text-xs opacity-50"></i>
+
+                    </button>
+
+
+                    <!-- Customer Care -->
+                    <button
+                        type="button"
+                        onclick="switchTab('tab-customercare', this)"
+                        class="tab-btn w-full text-left px-5 py-4 bg-white border border-gray-200 rounded-xl shadow-sm font-semibold text-gray-700 flex justify-between items-center transition-all duration-200 hover:border-blue-300 group">
+
+                        <span class="flex items-center gap-3">
+                            <i class="ri-customer-service-2-line text-gray-400 group-hover:text-blue-500 transition-colors"></i>
+                            Customer Care Centre
+                        </span>
+
+                        <i class="ri-arrow-right-s-line text-xs opacity-50"></i>
+
+                    </button>
+
+
+                    <!-- Factories -->
+                    <button
+                        type="button"
+                        onclick="switchTab('tab-factories', this)"
+                        class="tab-btn w-full text-left px-5 py-4 bg-white border border-gray-200 rounded-xl shadow-sm font-semibold text-gray-700 flex justify-between items-center transition-all duration-200 hover:border-blue-300 group">
+
+                        <span class="flex items-center gap-3">
+                            <i class="ri-building-2-line text-gray-400 group-hover:text-blue-500 transition-colors"></i>
+                            Headquarters &amp; Factories
+                        </span>
+
+                        <i class="ri-arrow-right-s-line text-xs opacity-50"></i>
+
+                    </button>
+
+
+                    <!-- Global -->
+                    <button
+                        type="button"
+                        onclick="switchTab('tab-global', this)"
+                        class="tab-btn w-full text-left px-5 py-4 bg-white border border-gray-200 rounded-xl shadow-sm font-semibold text-gray-700 flex justify-between items-center transition-all duration-200 hover:border-blue-300 group">
+
+                        <span class="flex items-center gap-3">
+                            <i class="ri-global-line text-gray-400 group-hover:text-blue-500 transition-colors"></i>
+                            Global Business
+                        </span>
+
+                        <i class="ri-arrow-right-s-line text-xs opacity-50"></i>
+
+                    </button>
+
+                </div>
+
+
+                <!-- TAB CONTENT -->
+                <div class="w-full md:w-3/4">
+
+
+                    <!-- ================================================= -->
+                    <!-- TAB 1 : CORPORATE OFFICE -->
+                    <!-- ================================================= -->
+                    <div id="tab-corporate" class="tab-content block">
+
+                        <h2 class="text-xl font-bold text-gray-800 mb-4 uppercase tracking-wider text-sm border-b pb-2">
+                            Corporate Office &amp; Departments
+                        </h2>
+
+
+                        <!-- Office Information -->
+                        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm mb-6 flex flex-col md:flex-row gap-6">
+
+                            <!-- Address -->
+                            <div class="flex-1">
+
+                                <div class="flex items-start gap-3 text-sm text-gray-600">
+
+                                    <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+                                        <i class="ri-map-pin-line text-blue-600"></i>
+                                    </div>
+
+                                    <div>
+                                        <span class="block font-semibold text-gray-800 mb-1">
+                                            Address
+                                        </span>
+
+                                        Plot-1088, Block-I, Sabrina Sobhan Road,
+                                        P.O-Khilkhet, P.S-Vatara,
+                                        Bashundhara R/A, Dhaka-1229.
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Telephone -->
+                            <div class="flex-1 border-t md:border-t-0 md:border-l border-gray-100 pt-4 md:pt-0 md:pl-6">
+
+                                <div class="flex items-center gap-3 text-sm text-gray-600">
+
+                                    <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+                                        <i class="ri-phone-line text-blue-600"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <span class="block font-semibold text-gray-800 mb-1">
+                                            Telephone
+                                        </span>
+
+                                        008809606-555555
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Department Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+
+                            <!-- Corporate Office -->
+                            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+
+                                <h3 class="font-bold text-gray-800 mb-2 flex items-center gap-2">
+                                    <i class="ri-building-line text-blue-500"></i>
+                                    Corporate Office
+                                </h3>
+
+                                <a
+                                    href="mailto:info@waltonbd.com"
+                                    class="text-sm text-blue-600 flex items-center gap-2 hover:underline">
+
+                                    <i class="ri-mail-line text-gray-400"></i>
+                                    info@waltonbd.com
+
+                                </a>
+
+                            </div>
+
+
+                            <!-- Corporate Sales -->
+                            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+
+                                <h3 class="font-bold text-gray-800 mb-2 flex items-center gap-2">
+                                    <i class="ri-line-chart-line text-blue-500"></i>
+                                    Corporate Sales &amp; Development
+                                </h3>
+
+                                <a
+                                    href="mailto:sales.corporate@waltonplc.com"
+                                    class="text-sm text-blue-600 flex items-center gap-2 hover:underline mb-1">
+
+                                    <i class="ri-mail-line text-gray-400"></i>
+                                    sales.corporate@waltonplc.com
+
+                                </a>
+
+                            </div>
+
+
+                            <!-- Sales & Marketing -->
+                            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+
+                                <h3 class="font-bold text-gray-800 mb-2 flex items-center gap-2">
+                                    <i class="ri-megaphone-line text-blue-500"></i>
+                                    Sales &amp; Marketing
+                                </h3>
+
+                                <a
+                                    href="mailto:marketing@waltonbd.com"
+                                    class="text-sm text-blue-600 flex items-center gap-2 hover:underline">
+
+                                    <i class="ri-mail-line text-gray-400"></i>
+                                    marketing@waltonbd.com
+
+                                </a>
+
+                            </div>
+
+
+                            <!-- Career -->
+                            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+
+                                <h3 class="font-bold text-gray-800 mb-2 flex items-center gap-2">
+                                    <i class="ri-team-line text-blue-500"></i>
+                                    Career
+                                </h3>
+
+                                <a
+                                    href="mailto:jobs@waltonbd.com"
+                                    class="text-sm text-blue-600 flex items-center gap-2 hover:underline">
+
+                                    <i class="ri-mail-line text-gray-400"></i>
+                                    jobs@waltonbd.com
+
+                                </a>
+
+                            </div>
+
+
+                            <!-- Sourcing -->
+                            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+
+                                <h3 class="font-bold text-gray-800 mb-2 flex items-center gap-2">
+                                    <i class="ri-inbox-unarchive-line text-blue-500"></i>
+                                    Sourcing
+                                </h3>
+
+                                <a
+                                    href="mailto:engn@waltonbd.com"
+                                    class="text-sm text-blue-600 flex items-center gap-2 hover:underline">
+
+                                    <i class="ri-mail-line text-gray-400"></i>
+                                    engn@waltonbd.com
+
+                                </a>
+
+                            </div>
+
+
+                            <!-- Mobile -->
+                            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+
+                                <h3 class="font-bold text-gray-800 mb-2 flex items-center gap-2">
+                                    <i class="ri-smartphone-line text-blue-500"></i>
+                                    Walton Mobile Division
+                                </h3>
+
+                                <a
+                                    href="mailto:mobile@waltonbd.com"
+                                    class="text-sm text-blue-600 flex items-center gap-2 hover:underline">
+
+                                    <i class="ri-mail-line text-gray-400"></i>
+                                    mobile@waltonbd.com
+
+                                </a>
+
+                            </div>
+
+
+                            <!-- Customer Service -->
+                            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+
+                                <h3 class="font-bold text-gray-800 mb-2 flex items-center gap-2">
+                                    <i class="ri-user-star-line text-blue-500"></i>
+                                    Customer Service Management
+                                </h3>
+
+                                <a
+                                    href="mailto:support@waltonbd.com"
+                                    class="text-sm text-blue-600 flex items-center gap-2 hover:underline">
+
+                                    <i class="ri-mail-line text-gray-400"></i>
+                                    support@waltonbd.com
+
+                                </a>
+
+                            </div>
+
+
+                            <!-- Industrial -->
+                            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+
+                                <h3 class="font-bold text-gray-800 mb-2 flex items-center gap-2">
+                                    <i class="ri-settings-3-line text-blue-500"></i>
+                                    Industrial Solutions (Local &amp; Export)
+                                </h3>
+
+                                <a
+                                    href="mailto:wisd@waltonbd.com"
+                                    class="text-sm text-blue-600 flex items-center gap-2 hover:underline">
+
+                                    <i class="ri-mail-line text-gray-400"></i>
+                                    wisd@waltonbd.com
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- TAB 2 : CUSTOMER CARE -->
+                    <!-- ================================================= -->
+                    <div id="tab-customercare" class="tab-content hidden">
+
+                        <h2 class="text-xl font-bold text-gray-800 mb-4 uppercase tracking-wider text-sm border-b pb-2">
+                            Customer Care Centre
+                        </h2>
+
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+
+                            <!-- Helpline -->
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm text-center md:text-left flex flex-col md:flex-row items-center gap-4 border-t-4 border-t-blue-600">
+
+                                <div class="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+                                    <i class="ri-customer-service-2-line text-2xl text-blue-600"></i>
+                                </div>
+
+                                <div>
+
+                                    <h3 class="text-gray-500 text-sm font-semibold uppercase tracking-wider mb-1">
+                                        Our Helpline
+                                    </h3>
+
+                                    <p class="text-3xl font-black text-gray-800">
+                                        16267
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Toll Free -->
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm text-center md:text-left flex flex-col md:flex-row items-center gap-4">
+
+                                <div class="w-12 h-12 rounded-full bg-green-50 flex items-center justify-center shrink-0">
+                                    <i class="ri-phone-line text-xl text-green-600"></i>
+                                </div>
+
+                                <div>
+
+                                    <h3 class="text-gray-500 text-sm font-semibold uppercase tracking-wider mb-1">
+                                        Local Toll Free
+                                    </h3>
+
+                                    <p class="text-xl font-bold text-gray-800">
+                                        08000016267
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Overseas -->
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm text-center md:text-left flex flex-col md:flex-row items-center gap-4">
+
+                                <div class="w-12 h-12 rounded-full bg-purple-50 flex items-center justify-center shrink-0">
+                                    <i class="ri-earth-line text-xl text-purple-600"></i>
+                                </div>
+
+                                <div>
+
+                                    <h3 class="text-gray-500 text-sm font-semibold uppercase tracking-wider mb-1">
+                                        From Overseas
+                                    </h3>
+
+                                    <p class="text-xl font-bold text-gray-800">
+                                        008809610216267
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Operation Hours -->
+                            <div class="bg-blue-50 p-6 rounded-xl border border-blue-100 shadow-sm flex flex-col justify-center">
+
+                                <div class="flex items-center gap-3 mb-2">
+
+                                    <i class="ri-time-line text-blue-600"></i>
+
+                                    <span class="font-semibold text-blue-900">
+                                        Operation Hours
+                                    </span>
+
+                                </div>
+
+                                <p class="text-gray-700 font-medium ml-7">
+                                    7:00 AM to 11:00 PM (BD Time- GMT+6)
+                                </p>
+
+                                <p class="text-sm text-blue-600 font-bold mt-2 ml-7 bg-blue-100 w-fit px-2 py-1 rounded">
+                                    365 Days Service
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- TAB 3 : HEADQUARTERS & FACTORIES -->
+                    <!-- ================================================= -->
+                    <div id="tab-factories" class="tab-content hidden">
+
+                        <h2 class="text-xl font-bold text-gray-800 mb-4 uppercase tracking-wider text-sm border-b pb-2">
+                            Headquarters &amp; Factories
+                        </h2>
+
+
+                        <!-- Factory Address -->
+                        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm mb-6 flex items-start gap-3">
+
+                            <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center shrink-0 mt-1">
+                                <i class="ri-map-pin-2-line text-blue-600 text-lg"></i>
+                            </div>
+
+                            <div>
+
+                                <span class="block text-sm text-gray-500 font-semibold uppercase tracking-wider mb-1">
+                                    Address
+                                </span>
+
+                                <p class="text-gray-800 font-medium">
+                                    Chandra, Kaliakoir, Gazipur, Bangladesh
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Factory Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+
+                            <!-- Headquarter -->
+                            <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm hover:-translate-y-1 transition-transform">
+
+                                <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center mb-4">
+                                    <i class="ri-building-4-line text-gray-600"></i>
+                                </div>
+
+                                <h3 class="font-bold text-gray-800 mb-2">
+                                    Headquarter
+                                </h3>
+
+                                <a
+                                    href="mailto:hq@waltonbd.com"
+                                    class="text-sm text-blue-600 flex items-center gap-2 hover:underline">
+
+                                    <i class="ri-mail-line text-gray-400"></i>
+                                    hq@waltonbd.com
+
+                                </a>
+
+                            </div>
+
+
+                            <!-- Hi-Tech -->
+                            <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm hover:-translate-y-1 transition-transform">
+
+                                <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center mb-4">
+                                    <i class="ri-building-2-line text-gray-600"></i>
+                                </div>
+
+                                <h3 class="font-bold text-gray-800 mb-2">
+                                    Walton Hi-Tech Ind. PLC.
+                                </h3>
+
+                                <a
+                                    href="mailto:info@waltonbd.com"
+                                    class="text-sm text-blue-600 flex items-center gap-2 hover:underline">
+
+                                    <i class="ri-mail-line text-gray-400"></i>
+                                    info@waltonbd.com
+
+                                </a>
+
+                            </div>
+
+
+                            <!-- Digi-Tech -->
+                            <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm hover:-translate-y-1 transition-transform">
+
+                                <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center mb-4">
+                                    <i class="ri-cpu-line text-gray-600"></i>
+                                </div>
+
+                                <h3 class="font-bold text-gray-800 mb-2">
+                                    Walton Digi-Tech Ind. Ltd.
+                                </h3>
+
+                                <a
+                                    href="mailto:info@waltondigitech.com"
+                                    class="text-sm text-blue-600 flex items-center gap-2 hover:underline">
+
+                                    <i class="ri-mail-line text-gray-400"></i>
+                                    info@waltondigitech.com
+
+                                </a>
+
+                            </div>
+
+
+                            <!-- Micro-Tech -->
+                            <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm hover:-translate-y-1 transition-transform">
+
+                                <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center mb-4">
+                                    <i class="ri-tv-2-line text-gray-600"></i>
+                                </div>
+
+                                <h3 class="font-bold text-gray-800 mb-2">
+                                    Walton Micro-Tech Corporation
+                                </h3>
+
+                                <a
+                                    href="mailto:info@waltonbd.com"
+                                    class="text-sm text-blue-600 flex items-center gap-2 hover:underline">
+
+                                    <i class="ri-mail-line text-gray-400"></i>
+                                    info@waltonbd.com
+
+                                </a>
+
+                            </div>
+
+
+                            <!-- Corporation -->
+                            <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm hover:-translate-y-1 transition-transform md:col-span-2">
+
+                                <div class="flex items-center gap-4">
+
+                                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center shrink-0">
+                                        <i class="ri-building-4-line text-gray-600"></i>
+                                    </div>
+
+                                    <h3 class="font-bold text-gray-800">
+                                        Walton Corporation Ltd.
+                                    </h3>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- TAB 4 : GLOBAL BUSINESS -->
+                    <!-- ================================================= -->
+                    <div id="tab-global" class="tab-content hidden">
+
+                        <h2 class="text-xl font-bold text-gray-800 mb-4 uppercase tracking-wider text-sm border-b pb-2">
+                            Global Business
+                        </h2>
+
+
+                        <!-- Global Email -->
+                        <div class="bg-blue-50 p-5 rounded-xl border border-blue-200 shadow-sm mb-6 flex flex-col md:flex-row items-center gap-4 text-center md:text-left justify-center md:justify-start">
+
+                            <div class="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center shrink-0">
+                                <i class="ri-mail-line text-xl text-white"></i>
+                            </div>
+
+                            <div>
+
+                                <span class="block text-sm text-blue-800 font-semibold uppercase tracking-wider mb-1">
+                                    Email For All Global Inquiries
+                                </span>
+
+                                <a
+                                    href="mailto:global@waltonplc.com"
+                                    class="text-lg font-bold text-blue-900 hover:underline">
+
+                                    global@waltonplc.com
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Global Locations -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+
+                            <!-- Korea -->
+                            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex items-start gap-3 hover:shadow-md transition-shadow">
+
+                                <div class="mt-1 shrink-0">
+                                    <div class="w-8 h-6 shrink-0 overflow-hidden rounded shadow-sm">
+                                        <svg viewBox="0 0 900 600" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                            <rect width="900" height="600" fill="#fff"/>
+                                            <g transform="translate(450 300)">
+                                                <path d="M0-120A120 120 0 0 1 0 120A60 60 0 0 1 0 0A60 60 0 0 0 0-120Z" fill="#cd2e3a"/>
+                                                <path d="M0 120A120 120 0 0 1 0-120A60 60 0 0 1 0 0A60 60 0 0 0 0 120Z" fill="#0047a0"/>
+                                            </g>
+                                            <g fill="#000">
+                                                <rect x="180" y="120" width="20" height="130" transform="rotate(-33 180 120)"/>
+                                                <rect x="210" y="100" width="20" height="130" transform="rotate(-33 210 100)"/>
+                                                <rect x="660" y="370" width="20" height="130" transform="rotate(-33 660 370)"/>
+                                                <rect x="690" y="350" width="20" height="130" transform="rotate(-33 690 350)"/>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <div>
+
+                                    <h3 class="font-bold text-gray-800 mb-1">
+                                        Korea
+                                    </h3>
+
+                                    <p class="text-sm text-gray-600">
+                                        361 Dakkum B/C, Yeongtong-gu,
+                                        Suwon-si, Gyeonggi-do
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- China -->
+                            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex items-start gap-3 hover:shadow-md transition-shadow">
+
+                                <div class="mt-1 shrink-0">
+                                    <div class="w-8 h-6 shrink-0 overflow-hidden rounded shadow-sm">
+                                        <svg viewBox="0 0 900 600" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                            <rect width="900" height="600" fill="#de2910"/>
+                                            <path fill="#ffde00"
+                                                d="M150 80l17.6 54.2h57l-46.1 33.5 17.6 54.2-46.1-33.5-46.1 33.5 17.6-54.2-46.1-33.5h57z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <div>
+
+                                    <h3 class="font-bold text-gray-800 mb-1">
+                                        China
+                                    </h3>
+
+                                    <p class="text-sm text-gray-600">
+                                        Coastal Time Apartment,
+                                        Shennan Avenue 12069, Shenzhen
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- India Registered -->
+                            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex items-start gap-3 hover:shadow-md transition-shadow">
+
+                                <div class="mt-1 shrink-0">
+                                    <div class="w-8 h-6 shrink-0 overflow-hidden rounded shadow-sm">
+                                        <svg viewBox="0 0 900 600" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                            <rect width="900" height="200" fill="#ff9933"/>
+                                            <rect y="200" width="900" height="200" fill="#fff"/>
+                                            <rect y="400" width="900" height="200" fill="#138808"/>
+                                            <circle cx="450" cy="300" r="55" fill="none" stroke="#000080" stroke-width="10"/>
+                                            <circle cx="450" cy="300" r="8" fill="#000080"/>
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <div>
+
+                                    <h3 class="font-bold text-gray-800 mb-1">
+                                        India (Registered)
+                                    </h3>
+
+                                    <p class="text-sm text-gray-600">
+                                        9A/1 Buroshibtola Main Rd,
+                                        Kolkata, West Bengal, 700038
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- India New -->
+                            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex items-start gap-3 hover:shadow-md transition-shadow">
+
+                                <div class="mt-1 shrink-0">
+                                    <div class="w-8 h-6 shrink-0 overflow-hidden rounded shadow-sm">
+                                        <svg viewBox="0 0 900 600" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                            <rect width="900" height="200" fill="#ff9933"/>
+                                            <rect y="200" width="900" height="200" fill="#fff"/>
+                                            <rect y="400" width="900" height="200" fill="#138808"/>
+                                            <circle cx="450" cy="300" r="55" fill="none" stroke="#000080" stroke-width="10"/>
+                                            <circle cx="450" cy="300" r="8" fill="#000080"/>
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <div>
+
+                                    <h3 class="font-bold text-gray-800 mb-1">
+                                        India (New)
+                                    </h3>
+
+                                    <p class="text-sm text-gray-600">
+                                        IMAGINE TECHPARK, 20th Floor,
+                                        Unit - 5B, DP Block, Salt Lake,
+                                        Sector - V, Kolkata 700091
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Bangladesh Office -->
+                            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex items-start gap-3 hover:shadow-md transition-shadow">
+
+                                <div class="mt-1 shrink-0">
+                                    <div class="w-8 h-6 shrink-0 overflow-hidden rounded shadow-sm">
+                                        <svg viewBox="0 0 300 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                            <rect width="300" height="200" fill="#006a4e"/>
+                                            <circle cx="135" cy="100" r="60" fill="#f42a41"/>
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <div>
+
+                                    <h3 class="font-bold text-gray-800 mb-1">
+                                        Bangladesh (Office)
+                                    </h3>
+
+                                    <p class="text-sm text-gray-600">
+                                        Plot-1088, Block-I, Sabrina Sobhan Road,
+                                        P.O-Khilkhet, P.S-Vatara,
+                                        Bashundhara R/A, Dhaka-1229.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Bangladesh Factory -->
+                            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex items-start gap-3 hover:shadow-md transition-shadow">
+
+                                <div class="mt-1 shrink-0">
+                                    <div class="w-8 h-6 shrink-0 overflow-hidden rounded shadow-sm">
+                                        <svg viewBox="0 0 300 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                            <rect width="300" height="200" fill="#006a4e"/>
+                                            <circle cx="135" cy="100" r="60" fill="#f42a41"/>
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <div>
+
+                                    <h3 class="font-bold text-gray-800 mb-1">
+                                        Bangladesh (Factory)
+                                    </h3>
+
+                                    <p class="text-sm text-gray-600">
+                                        Chandra, Kaliakoir, Gazipur,
+                                        Bangladesh
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Google Map -->
+            <div class="mt-10 rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
+
+                <iframe
+                    src="https://www.google.com/maps?q=Bashundhara%20Corporate%20Office%20Dhaka&output=embed"
+                    width="100%"
+                    height="450"
+                    class="border-0"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{{ footer }}
+
+
+<script>
+
+function switchTab(tabId, clickedButton) {
+
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+
+    /*
+     * Reset all tab buttons
+     */
+    tabButtons.forEach(function(btn) {
+
+        btn.classList.remove(
+            'active',
+            'bg-[#123886]',
+            'text-white',
+            'border-[#123886]'
+        );
+
+        btn.classList.add(
+            'bg-white',
+            'text-gray-700',
+            'border-gray-200'
+        );
+
+
+        const icon = btn.querySelector('i:first-child');
+
+        if (icon) {
+
+            icon.classList.remove('text-white');
+
+            icon.classList.add('text-gray-400');
+
+        }
+
+    });
+
+
+    /*
+     * Hide all tab contents
+     */
+    tabContents.forEach(function(content) {
+
+        content.classList.add('hidden');
+
+        content.classList.remove('block');
+
+    });
+
+
+    /*
+     * Activate selected button
+     */
+    clickedButton.classList.add(
+        'active',
+        'bg-[#123886]',
+        'text-white',
+        'border-[#123886]'
+    );
+
+    clickedButton.classList.remove(
+        'bg-white',
+        'text-gray-700',
+        'border-gray-200'
+    );
+
+
+    const activeIcon = clickedButton.querySelector('i:first-child');
+
+    if (activeIcon) {
+
+        activeIcon.classList.remove('text-gray-400');
+
+        activeIcon.classList.add('text-white');
+
+    }
+
+
+    /*
+     * Show selected content
+     */
+    const activeContent = document.getElementById(tabId);
+
+    if (activeContent) {
+
+        activeContent.classList.remove('hidden');
+
+        activeContent.classList.add('block');
+
+    }
+
+}
+
+</script>

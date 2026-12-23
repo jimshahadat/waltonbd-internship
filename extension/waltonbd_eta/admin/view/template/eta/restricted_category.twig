@@ -1,0 +1,98 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <a href="{{ back }}" data-bs-toggle="tooltip" title="{{ button_back }}" class="btn btn-light"><i class="fa-solid fa-reply"></i></a>
+      </div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div id="alert"></div>
+    <div class="alert alert-info">{{ text_intro }}</div>
+
+    <div class="card mb-3">
+      <div class="card-header"><i class="fa-solid fa-plus"></i> {{ text_add_category }}</div>
+      <div class="card-body">
+        <div class="row mb-2">
+          <label class="col-sm-2 col-form-label">{{ entry_category }}</label>
+          <div class="col-sm-10">
+            <input type="text" name="category" value="" placeholder="{{ entry_category }}" id="input-eta-category" data-oc-target="autocomplete-eta-category" class="form-control" autocomplete="off"/>
+            <ul id="autocomplete-eta-category" class="dropdown-menu"></ul>
+            <div class="form-text">{{ help_category }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><i class="fa-solid fa-list"></i> {{ text_list }}</div>
+      <div class="card-body">
+        <div id="restricted-list">{{ list }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+var addUrl = '{{ add }}';
+var deleteUrl = '{{ delete }}';
+var autocompleteUrl = '{{ autocomplete }}';
+var listUrl = '{{ list_url }}';
+
+function etaAlert(type, msg) {
+    document.getElementById('alert').innerHTML =
+        '<div class="alert alert-' + type + '"><i class="fa-solid fa-circle-info"></i> ' + msg
+        + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>';
+}
+
+function reloadRestrictedList() {
+    $('#restricted-list').load(listUrl);
+}
+
+$('#input-eta-category').autocomplete({
+    'source': function (request, response) {
+        $.ajax({
+            url: autocompleteUrl + '&filter_name=' + encodeURIComponent(request),
+            dataType: 'json',
+            success: function (json) {
+                response($.map(json, function (item) {
+                    return { label: item['name'], value: item['category_id'] };
+                }));
+            }
+        });
+    },
+    'select': function (item) {
+        $('#input-eta-category').val('');
+
+        var body = new FormData();
+        body.append('category_id', item['value']);
+
+        fetch(addUrl, { method: 'POST', body: body, headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+            .then(function (r) { return r.json(); })
+            .then(function (json) {
+                if (json.error) { etaAlert('danger', json.error); return; }
+                if (json.success) { etaAlert('success', json.success); reloadRestrictedList(); }
+            });
+    }
+});
+
+$('#restricted-list').on('click', '.btn-remove', function () {
+    var cid = this.getAttribute('data-category-id');
+    var body = new FormData();
+    body.append('category_id', cid);
+    fetch(deleteUrl, { method: 'POST', body: body, headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+        .then(function (r) { return r.json(); })
+        .then(function (json) {
+            if (json.error) { etaAlert('danger', json.error); return; }
+            if (json.success) { etaAlert('success', json.success); reloadRestrictedList(); }
+        });
+});
+</script>
+{{ footer }}

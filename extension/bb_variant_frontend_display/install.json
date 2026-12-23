@@ -1,0 +1,7 @@
+{
+    "name": "Variant Frontend Display",
+    "description": "Hides variant/child products from category listings (master_id != 0) and shows a min-max price range on the master product's tile when its variants are not all priced the same. Wired in purely through events on the bb_price_filter extension - no theme file carries this extension's query logic.",
+    "version": "1.0.0",
+    "author": "Walton Hi-Tech Industries PLC.",
+    "link": "https://waltonbd.com/"
+}
